@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 15 822 845" width="822" height="845">
+  <!-- Politropo · sistema Missão · "P" facetado em traço técnico; a faceta preenchida é o ponto de eficiência -->
+  <g fill="none" stroke="#0E2433" stroke-width="16" stroke-linejoin="round">
+    <polygon points="150,35 400,180 245,272"/>
+    <polygon points="150,35 620,35 400,180"/>
+    <polygon points="400,180 620,35 620,305"/>
+    <polygon points="620,35 812,312 620,305"/>
+    <polygon points="620,312 812,312 620,575"/>
+    <polygon points="405,435 620,312 620,575"/>
+    <polygon points="360,578 405,435 620,575"/>
+    <polygon points="220,325 345,460 130,585"/>
+    <polygon points="130,585 345,460 240,840"/>
+    <polygon points="30,840 130,585 240,840"/>
+  </g>
+  <polygon points="220,325 438,215 345,460" fill="#1E5BB8" stroke="#1E5BB8" stroke-width="16" stroke-linejoin="round"/>
+</svg>

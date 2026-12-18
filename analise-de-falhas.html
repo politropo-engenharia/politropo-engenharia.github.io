@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise de falhas mecânicas · Politropo Engenharia</title>
+<meta name="description" content="Por que o eixo, o rolamento, a solda ou a engrenagem quebra sempre no mesmo lugar, e como resolver.">
+<meta property="og:title" content="Análise de falhas mecânicas · Politropo Engenharia"><meta property="og:description" content="Por que o eixo, o rolamento, a solda ou a engrenagem quebra sempre no mesmo lugar, e como resolver."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<link rel="icon" href="img/simbolo.svg">
+<link rel="stylesheet" href="assets/fontes.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-painel" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="28" height="20"/><path d="M8 20l5-6 4 3 6-8 4 4M12 30h10"/></symbol>
+  <symbol id="i-onda" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 17h5l3-9 4 18 4-14 3 8 3-3h8"/></symbol>
+  <symbol id="i-olho" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 17s6-10 15-10 15 10 15 10-6 10-15 10S2 17 2 17z"/><circle cx="17" cy="17" r="5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="6" width="26" height="24"/><path d="M4 13h26M11 3v6M23 3v6M10 19h4M17 19h4M10 24h4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h26v17H14l-7 6v-6H4z"/><path d="M10 13h14M10 18h9"/></symbol>
+  <symbol id="i-raio" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 2L7 19h9l-2 13 13-18h-9z"/></symbol>
+  <symbol id="i-cubo" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 3l13 7v14l-13 7-13-7V10z"/><path d="M4 10l13 7 13-7M17 17v14"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3h14l6 6v22H7z"/><path d="M21 3v6h6M11 16h12M11 21h12M11 26h7"/></symbol>
+  <symbol id="i-sensor" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="17" cy="20" r="6"/><path d="M9 12a11 11 0 0116 0M5 8a17 17 0 0124 0M17 26v6"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="8" width="18" height="18"/><rect x="13" y="13" width="8" height="8"/><path d="M12 3v5M17 3v5M22 3v5M12 26v5M17 26v5M22 26v5M3 12h5M3 17h5M3 22h5M26 12h5M26 17h5M26 22h5"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="9" width="22" height="16"/><path d="M25 14l6-4v14l-6-4"/><circle cx="14" cy="17" r="4"/></symbol>
+  <symbol id="i-medidor" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 24a13 13 0 0126 0"/><path d="M17 24l7-8M4 28h26"/></symbol>
+  <symbol id="i-andon" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="12" y="2" width="10" height="7"/><rect x="12" y="9" width="10" height="7"/><rect x="12" y="16" width="10" height="7"/><path d="M17 23v8M10 31h14"/></symbol>
+  <symbol id="i-contador" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="28" height="18"/><path d="M9 13v8M14 13h4v4h-4v4h4M23 13h4v8h-4"/></symbol>
+  <symbol id="i-braco" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 31h14M13 31v-6l-3-9 10-8 7 5"/><circle cx="10" cy="16" r="2.5"/><circle cx="20" cy="8" r="2.5"/><path d="M27 13l3 4M27 13l-1 5"/></symbol>
+  <symbol id="i-gabarito" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 24h28v6H3zM8 24V12h6v12M20 24V8h6v16"/></symbol>
+<symbol id="i-lupa" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="15" cy="15" r="10"/><path d="M22 22l9 9M10 17l4-4 3 3 4-5"/></symbol><symbol id="i-vapor" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 27h28M9 22c-4-5 4-7 0-13M17 22c-4-5 4-7 0-13M25 22c-4-5 4-7 0-13"/></symbol><symbol id="i-escudo" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 3l12 5v9c0 7-5 11-12 14C10 28 5 24 5 17V8z"/><path d="M11 17l4 4 8-8"/></symbol><symbol id="i-relogio" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="17" cy="17" r="13"/><path d="M17 9v8l6 4"/></symbol><symbol id="i-engrenagem" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="17" cy="17" r="9"/><circle cx="17" cy="17" r="3.5"/><path d="M17 3v5M17 26v5M3 17h5M26 17h5M7 7l4 4M23 23l4 4M27 7l-4 4M11 23l-4 4"/></symbol><symbol id="i-floco" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 3v28M5 10l24 14M29 10L5 24M13 5l4 4 4-4M13 29l4-4 4 4"/></symbol><symbol id="i-folha" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 28C4 14 14 5 30 5c0 16-8 25-21 21M6 30c3-8 8-13 15-17"/></symbol><symbol id="i-inversor" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="4" width="24" height="26"/><path d="M9 14c3-6 5-6 8 0s5 6 8 0M10 24h4M20 24h4"/></symbol></defs></svg>
+<div class="util"><div class="w"><a href="biblioteca.html">Materiais gratuitos</a><a href="https://www.instagram.com/politropo.engenharia/" target="_blank" rel="noopener">Instagram</a><a href="agende-uma-visita.html">Agende uma visita</a><a href="orcamento.html">Solicitar orçamento</a></div></div>
+<header id="topo"><div class="w">
+  <a class="marca" href="index.html" aria-label="Politropo Engenharia, início"><img src="img/simbolo.svg" alt=""><span><b>POLITROPO</b><small>ENGENHARIA DE EFICIÊNCIA</small></span></a>
+  <nav class="pri" id="nav-pri" aria-label="Principal">
+    <a href="produtos.html">Produtos</a>
+    <div class="dd"><a href="servicos.html" class="ddb at" aria-haspopup="true" aria-current="page">Serviços<span class="sv" aria-hidden="true"></span></a>
+      <div class="mega"><div class="w">
+        <div class="mc"><p class="mt">[D] Sistemas com IA</p><a href="oee-em-tempo-real.html">OEE em tempo real</a><a href="manutencao-preditiva.html">IA de manutenção preditiva</a><a href="inspecao-visao-computacional.html">Inspeção por visão computacional</a><a href="planejamento-producao-ia.html">Planejamento da produção com IA</a><a href="ia-orcamentos-escritorio.html">IA para orçamentos e escritório</a><a href="monitor-energia-utilidades.html">Monitor de energia e utilidades</a><a href="produtos-digitais.html" class="all">Ver os sistemas →</a></div>
+        <div class="mc"><p class="mt">[S] Serviços de engenharia</p><a href="diagnostico-eficiencia.html">Diagnóstico de eficiência industrial</a><a href="ar-comprimido.html">Eficiência em ar comprimido</a><a href="vapor-purgadores.html">Vapor e purgadores</a><a href="gestao-conta-de-luz.html">Gestão da conta de luz</a><a href="nr12-laudos-art.html">Adequação de máquinas à NR-12</a><a href="troca-rapida-padrao-fluxo.html">Troca rápida, trabalho padrão e fluxo</a><a href="analise-de-falhas.html">Análise de falhas mecânicas</a><a href="projeto-mecanico-prototipo.html">Projeto mecânico e protótipo</a><a href="frio-industrial-frigorificos.html">Frio industrial e frigoríficos</a><a href="inventario-de-carbono.html">Inventário de carbono</a><a href="projeto-resistencia-vibracoes.html">Projeto de resistência a vibrações</a><a href="laudos-relatorios-art.html">Laudos, relatórios técnicos e ART</a><a href="ia-aplicada-em-hardware.html">Projeto de IA aplicada em hardware</a><a href="servicos-de-engenharia.html" class="all">Ver os serviços →</a></div>
+        <div class="mc mx"><p class="mt">Formas de contratar</p><p><b>Assinatura mensal</b>sistema e suporte em um valor fixo</p><p><b>Projeto fechado</b>escopo, prazo e preço definidos</p></div>
+      </div></div></div>
+    <a href="index.html#resolvemos">Aplicações</a><a href="como-trabalhamos.html">Como trabalhamos</a><a href="quem-somos.html">Quem somos</a>
+<a class="so-mob" href="orcamento.html">Solicitar orçamento</a></nav>
+  <a class="btn" href="orcamento.html">Solicitar orçamento <span aria-hidden="true">→</span></a>
+  <button class="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-pri"><i></i><i></i></button>
+</div></header>
+<main id="conteudo" tabindex="-1">
+
+<section class="ph dk"><div class="w">
+  <nav class="crumbs" aria-label="Caminho"><a href="index.html">Início</a><span>/</span><a href="servicos.html">Serviços</a><span>/</span><a href="servicos-de-engenharia.html">Serviços de engenharia</a><span>/</span>Análise de falhas mecânicas</nav>
+  <p class="lbl">[S·07] Serviço de engenharia</p><h1>Análise de falhas mecânicas</h1><p class="lead">Por que o eixo, o rolamento, a solda ou a engrenagem quebra sempre no mesmo lugar, e como resolver.</p><div class="tags"><i>Manutenção</i><i>Simulação</i></div><div class="acoes"><a class="btn" href="orcamento.html#s07">Pedir orçamento <span aria-hidden="true">→</span></a><a class="btn gh" href="agende-uma-visita.html">Agende uma visita</a></div>
+  <svg class="ph-ic" aria-hidden="true"><use href="#i-engrenagem"/></svg>
+</div></section>
+<section><div class="w duo">
+  <div class="rv"><p class="lbl">[01] O problema</p><h2>Trocou a peça e ela quebrou de novo no mesmo lugar?</h2></div>
+  <div class="rv"><p class="lead" style="margin-top:44px">Quase nunca o culpado é o aço. É o canto vivo, o aperto errado, a correia esticada demais, o óleo trocado ou a solda no ponto de vibração. Trocar por peça mais cara não resolve a causa.</p></div>
+</div></section>
+<section class="metodo"><div class="w">
+  <div class="cab rv"><div><p class="lbl">[02] Como funciona</p><h2>Três etapas, do dado ao resultado.</h2></div></div>
+  <div class="passos c3 rv"><div class="passo"><div class="nr">01</div><h3>Examinamos</h3><p>A peça quebrada, a fratura e as condições de trabalho.</p></div><div class="passo"><div class="nr">02</div><h3>Calculamos</h3><p>Fadiga, tensões e vida útil, com simulação por elementos finitos quando necessário.</p></div><div class="passo"><div class="nr">03</div><h3>Corrigimos</h3><p>Novo desenho, ajuste, aperto ou lubrificação, com desenho para fabricar.</p></div></div>
+</div></section>
+<section><div class="w duo">
+  <div class="rv"><p class="lbl">[03] O que você recebe</p><h2 style="margin-bottom:32px">O que fica com a sua fábrica.</h2><ul class="lista"><li>Relatório com a causa da falha</li><li>Memória de cálculo</li><li>Desenho da peça corrigida</li><li>Recomendações de montagem e lubrificação</li></ul></div>
+  <div class="rv"><p class="lbl">[04] Especificações</p><h2 style="margin-bottom:32px">Ficha técnica.</h2><table class="spec"><tr><th>Componentes</th><td>Eixos, rolamentos, parafusos, engrenagens, chavetas e soldas</td></tr><tr><th>Cálculo</th><td>Fadiga, contato, pré-carga e vida de rolamento</td></tr><tr><th>Simulação</th><td>Elementos finitos (MEF)</td></tr><tr><th>Documentos</th><td>Laudo com ART, quando necessário</td></tr><tr><th>Contratação</th><td>Projeto fechado</td></tr></table>
+    <p class="nota-c">Especificações de referência. A configuração final é definida no diagnóstico.</p></div>
+</div></section>
+<section class="metodo"><div class="w">
+  <div class="cab rv"><div><p class="lbl">[05] Combina com</p><h2>Soluções que funcionam juntas.</h2></div></div>
+  <div class="prods v c3"><a class="prod" href="tabelas-eixos-ajustes.html"><div class="cd">P·11<svg class="" aria-hidden="true"><use href="#i-engrenagem"/></svg></div><h3>Tabelas de eixos e ajustes</h3><p>Os cantos que mais quebram eixo e o aperto certo por diâmetro, com torque e temperatura de montagem.</p><p class="pr">R$ 490</p><div class="tags"><i>Tabelas</i><i>2 h online</i></div><span class="lk">Ver detalhes →</span></a><a class="prod" href="tabelas-rolamentos-oleo.html"><div class="cd">P·12<svg class="" aria-hidden="true"><use href="#i-onda"/></svg></div><h3>Tabelas de rolamentos e óleo</h3><p>Vida dos rolamentos mais usados e a viscosidade que separa os dentes do redutor.</p><p class="pr">R$ 490</p><div class="tags"><i>Tabelas</i><i>2 h online</i></div><span class="lk">Ver detalhes →</span></a><a class="prod" href="projeto-resistencia-vibracoes.html"><div class="cd">S·11<svg class="" aria-hidden="true"><use href="#i-onda"/></svg></div><h3>Projeto de resistência a vibrações</h3><p>Cálculo e reforço de estruturas, bases e peças que trincam, soltam ou vibram demais.</p><div class="tags"><i>Estruturas</i><i>Simulação</i></div><span class="lk">Ver detalhes →</span></a></div>
+</div></section>
+<section class="final"><div class="w">
+  <div class="rv"><p class="lbl">Agende uma visita · gratuita</p><h2>Um engenheiro na sua fábrica para mapear onde a IA aumenta a produtividade.</h2>
+    <p class="lead">Cerca de 1 hora na sua linha. Você recebe três oportunidades priorizadas, com estimativa de ganho.</p></div>
+  <div class="acoes rv"><a class="btn" href="agende-uma-visita.html">Agende uma visita <span aria-hidden="true">→</span></a><a class="btn gh" href="orcamento.html">Solicitar orçamento <span aria-hidden="true">→</span></a></div>
+</div></section>
+</main>
+<footer><div class="w">
+  <div class="rod">
+    <div><a class="marca" href="index.html" aria-label="Politropo Engenharia, início"><img src="img/simbolo-branco.svg" alt=""><span><b>POLITROPO</b><small>ENGENHARIA DE EFICIÊNCIA</small></span></a><p style="margin-top:24px;max-width:34ch">Inteligência artificial para aumentar a produtividade de pequenas e médias indústrias.</p></div>
+    <div><h2 class="fh">Sistemas com IA</h2><ul><li><a href="oee-em-tempo-real.html">OEE em tempo real</a></li><li><a href="manutencao-preditiva.html">IA de manutenção preditiva</a></li><li><a href="inspecao-visao-computacional.html">Inspeção por visão computacional</a></li><li><a href="planejamento-producao-ia.html">Planejamento da produção com IA</a></li><li><a href="ia-orcamentos-escritorio.html">IA para orçamentos e escritório</a></li><li><a href="monitor-energia-utilidades.html">Monitor de energia e utilidades</a></li></ul></div>
+    <div><h2 class="fh">Produtos</h2><ul><li><a href="planilha-oee.html">Planilha de OEE</a></li><li><a href="checklist-vazamentos-ar.html">Caça a vazamentos de ar comprimido</a></li><li><a href="checklist-nr12.html">Checklist NR-12 de máquinas</a></li><li><a href="checklist-automacao.html">Prontidão para automação</a></li><li><a href="folha-instrucao-trabalho.html">Folha de instrução de trabalho</a></li><li><a href="roteiro-purgadores-vapor.html">Teste de purgadores de vapor</a></li><li><a href="checklist-nr01-psicossocial.html">NR-01: riscos psicossociais no PGR</a></li><li><a href="planilha-inventario-carbono.html">Planilha de inventário de carbono</a></li><li><a href="kit-fabrica-inteligente.html">Roteiro da fábrica inteligente</a></li><li><a href="prompts-ia-escritorio.html">IA no escritório da fábrica</a></li><li><a href="tabelas-eixos-ajustes.html">Tabelas de eixos e ajustes</a></li><li><a href="tabelas-rolamentos-oleo.html">Tabelas de rolamentos e óleo</a></li><li><a href="tabelas-parafusos-soldas.html">Tabelas de parafusos e soldas</a></li><li><a href="roteiro-conta-de-luz.html">Leitura da conta de luz industrial</a></li></ul></div>
+    <div><h2 class="fh">Serviços</h2><ul><li><a href="diagnostico-eficiencia.html">Diagnóstico de eficiência industrial</a></li><li><a href="ar-comprimido.html">Eficiência em ar comprimido</a></li><li><a href="vapor-purgadores.html">Vapor e purgadores</a></li><li><a href="gestao-conta-de-luz.html">Gestão da conta de luz</a></li><li><a href="nr12-laudos-art.html">Adequação de máquinas à NR-12</a></li><li><a href="troca-rapida-padrao-fluxo.html">Troca rápida, trabalho padrão e fluxo</a></li><li><a href="analise-de-falhas.html">Análise de falhas mecânicas</a></li><li><a href="projeto-mecanico-prototipo.html">Projeto mecânico e protótipo</a></li><li><a href="frio-industrial-frigorificos.html">Frio industrial e frigoríficos</a></li><li><a href="inventario-de-carbono.html">Inventário de carbono</a></li><li><a href="projeto-resistencia-vibracoes.html">Projeto de resistência a vibrações</a></li><li><a href="laudos-relatorios-art.html">Laudos, relatórios técnicos e ART</a></li><li><a href="ia-aplicada-em-hardware.html">Projeto de IA aplicada em hardware</a></li></ul></div>
+    <div><h2 class="fh">Empresa</h2><ul><li><a href="quem-somos.html">Quem somos</a></li><li><a href="como-trabalhamos.html">Como trabalhamos</a></li><li><a href="biblioteca.html">Biblioteca</a></li><li><a href="agende-uma-visita.html">Agende uma visita</a></li><li><a href="orcamento.html">Solicitar orçamento</a></li></ul>
+      <h2 class="fh" style="margin-top:32px">Contato</h2><ul><li><a href="mailto:politropoengineering@gmail.com">politropoengineering@gmail.com</a></li><li><a href="https://www.instagram.com/politropo.engenharia/" target="_blank" rel="noopener">@politropo.engenharia</a></li></ul></div>
+  </div>
+  <div class="leg"><span>© 2026 Politropo Engenharia</span><span><a href="privacidade.html">Política de privacidade</a> · <button type="button" class="ck-pref">Preferências de cookies</button> · Fotos: Wikimedia Commons e Mixkit</span></div>
+</div></footer>
+<div class="ck" role="dialog" aria-label="Cookies">Usamos cookies apenas para medir visitas e melhorar o site. Você escolhe.
+  <div><button data-c="r">Rejeitar</button><button data-c="a">Aceitar</button></div></div>
+<script src="assets/site.js"></script>
+</body>
+</html>
