@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://politropo-engenharia.github.io/sitemap.xml
