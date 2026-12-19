@@ -311,6 +311,7 @@ table.spec{width:100%;border-collapse:collapse;font-size:15.5px;border-top:1px s
 .faq summary::after{content:"+";position:absolute;right:4px;top:18px;font:300 30px/1 Barlow;color:var(--acao);transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 0 24px;color:var(--suave);max-width:70ch}
+/* na página do chat o aviso de cookies não pode cobrir os botões */@media (min-width:861px){body:has(.orc) .ck{left:auto;max-width:420px}}@media (max-width:860px){body:has(.orc) .ck{position:static;margin:16px}}
 section.orc{padding:36px 0 72px;background:var(--nevoa)}.orc .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
 .orc :is(input,select,button,#log):focus-visible{outline:2px solid var(--acao);outline-offset:2px}
 .chat,.fluxo{background:#fff;border:1px solid var(--linha)}.chat{position:sticky;top:98px;display:flex;flex-direction:column;height:min(760px,calc(100vh - 122px));min-height:440px}
