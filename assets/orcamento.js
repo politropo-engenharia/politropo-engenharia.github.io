@@ -10,10 +10,10 @@ function sugerir(texto, itens) {
 }
 
 if (typeof document !== 'undefined' && document.getElementById('flu')) {
-  const $ = i => document.getElementById(i), CAT = JSON.parse($('cat').textContent), porC = Object.fromEntries(CAT.map(i => [i.c, i]));
+  const EMAIL = (document.querySelector('a[href^="mailto:"]') || { href: 'mailto:politropoengineering@gmail.com' }).href.slice(7).split('?')[0], $ = i => document.getElementById(i), CAT = JSON.parse($('cat').textContent), porC = Object.fromEntries(CAT.map(i => [i.c, i]));
   const cod = c => c[0] + '·' + c.slice(1), el = (t, txt, cls) => { const e = document.createElement(t); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; };
   const PORTE = { '1': 1, '2 a 5': 1.5, '6 a 20': 2.5, 'Mais de 20': 4 }, FORMATOS = ['Online', 'Presencial', 'Misto'];
-  const novo = () => ({ passo: 'problema', log: [], it: [], d: { efeito: [], docs: [] } });
+  const novo = () => ({ passo: 'problema', log: [], it: [], d: { efeito: [], docs: [], dados: [] } });
   let E = novo();
 
   // ---------- itens, horas e formato ----------
@@ -73,7 +73,10 @@ if (typeof document !== 'undefined' && document.getElementById('flu')) {
     ajuste: { q: () => E.it.length ? `Montei assim:\n${resumo()}\n\nTotal estimado: ${total()} horas. Quer mudar algo? Você pode escrever “adicionar laudo”, “tirar o diagnóstico” ou “20 horas para análise de falhas”.` : 'O fluxograma está vazio. Escreva o que você precisa para eu incluir.', chips: () => E.it.length ? ['Está bom assim', ...extras().map(c => '+ ' + porC[c].n)] : Object.keys(AREAS).slice(0, 4),
       on: t => { if (/^(esta bom|esta otimo|ok|sim|pode seguir|nao|perfeito|certo|tudo certo)\b/.test(limpo(t).trim()) && E.it.length) return ir('docs'); ajustar(t); } },
     docs: { q: 'Você precisa de algum documento na entrega?', varios: 'docs', chips: () => ['ART', 'Laudo técnico', 'Relatório técnico', 'Memória de cálculo', 'Desenhos de fabricação', 'Treinamento da equipe'], on: () => {
-      if (E.d.docs.some(x => x === 'ART' || x === 'Laudo técnico') && !E.it.some(x => ['S12', 'S05'].includes(x.c))) { por(['S12']); dizer('Incluí Laudos, relatórios técnicos e ART, porque o documento exige vistoria e responsável técnico.'); } ir('prazo'); } },
+      if (E.d.docs.some(x => x === 'ART' || x === 'Laudo técnico') && !E.it.some(x => ['S12', 'S05'].includes(x.c))) { por(['S12']); dizer('Incluí Laudos, relatórios técnicos e ART, porque o documento exige vistoria e responsável técnico.'); } E.d.dados = []; ir(perguntas().length ? 'dados' : 'anexos'); } },
+    dados: { q: () => (E.d.dados.length ? '' : 'Agora, alguns dados para o engenheiro já começar a análise. Se não souber, toque em “Não sei”.\n\n') + perguntas()[E.d.dados.length], chips: () => ['Não sei'],
+      on: t => { E.d.dados.push([perguntas()[E.d.dados.length], limite(t)]); E.d.dados.length < perguntas().length ? perguntar() : ir('anexos'); } },
+    anexos: { q: 'Tem fotos, vídeos, contas de luz ou desenhos que ajudem? Cole aqui um link do Google Drive, OneDrive ou similar, com acesso liberado.', chips: () => ['Envio por e-mail depois', 'Não tenho'], on: t => { E.d.anexos = limite(t); ir('prazo'); } },
     prazo: { q: 'Para quando você precisa?', chips: () => ['Urgente, a produção está parada', 'Até 30 dias', 'De 1 a 3 meses', 'Sem prazo definido'], on: t => { E.d.prazo = limite(t); ir('nome'); } },
     nome: { q: 'Quase pronto. Qual é o seu nome?', on: t => { E.d.nome = limite(t); ir('empresa'); } },
     empresa: { q: () => `Prazer, ${E.d.nome.split(' ')[0]}. Qual é a empresa?`, on: t => { E.d.empresa = limite(t); ir('cidade'); } },
@@ -89,8 +92,10 @@ if (typeof document !== 'undefined' && document.getElementById('flu')) {
         let ultimo = ''; const ok = await enviar('Solicitação de orçamento - ' + E.d.empresa, texto(), E.d.email, $('fo').querySelector('button'), x => { ultimo = x; });
         dizer(ultimo); if (ok) ir('fim');
       } },
-    fim: { q: 'Seu pedido está em análise. Se quiser montar outro, toque em Recomeçar.', on: () => dizer('Este pedido já foi enviado. Para montar outro, toque em Recomeçar.') },
+    fim: { q: () => `Seu pedido está em análise.${/e-mail depois/.test(E.d.anexos || '') ? ` Mande os arquivos para ${EMAIL}, com o nome da empresa no assunto.` : ''} Se quiser montar outro, toque em Recomeçar.`, on: () => dizer('Este pedido já foi enviado. Para montar outro, toque em Recomeçar.') },
   };
+  // perguntas de dados dos itens escolhidos, sem repetir, no máximo 4 para não cansar
+  const perguntas = () => [...new Set(E.it.flatMap(x => porC[x.c].q))].slice(0, 4);
   const extras = () => { const t = [E.d.problema, E.d.equip, ...E.d.efeito].join(' '); return sugerir(t, CAT).filter(c => !E.it.some(x => x.c === c)).slice(0, 2); };
 
   // pedido de mudança em texto livre: tirar, mudar horas ou adicionar
@@ -144,10 +149,11 @@ if (typeof document !== 'undefined' && document.getElementById('flu')) {
     const d = E.d, uma = t => t.replace(/\s+/g, ' '), par = (r, v) => v && v.length ? `${r}: ${uma(Array.isArray(v) ? v.join(', ') : v)}\n` : '';
     return `SOLICITAÇÃO DE ORÇAMENTO · POLITROPO ENGENHARIA\n${new Date().toLocaleDateString('pt-BR')}\n\nCLIENTE\n` + par('Nome', d.nome) + par('Empresa', d.empresa) + par('Cidade', d.cidade) + par('E-mail', d.email) + par('Telefone', d.fone) +
       '\nNECESSIDADE\n' + par('Problema', d.problema) + par('Equipamento', d.equip) + par('Efeito', d.efeito) + par('Quantidade', d.porte) + par('Atendimento', d.modo) + par('Documentos', d.docs) + par('Prazo', d.prazo) +
+      (d.dados.length || d.anexos ? '\nDADOS PARA INICIAR A ANÁLISE\n' + d.dados.map(([p, r]) => `- ${p} ${uma(r)}\n`).join('') + par('Arquivos', d.anexos) : '') +
       '\nSOLUÇÃO MONTADA\n' + E.it.map(x => `${cod(x.c)} ${porC[x.c].n} | ${x.h} h | ${x.f}\n   ${etapas(x).map(([n, h]) => h ? `${n} (${hh(h)})` : n).join(' > ')}`).join('\n') + `\nTotal estimado: ${total()} h\n\nPedido sem valor, aguardando análise da Politropo.\n`;
   };
 
-  try { const g = JSON.parse(sessionStorage.getItem('orc2')); if (g && PASSOS[g.passo] && g.d && g.it.every(x => porC[x.c])) E = g; } catch (e) {}
+  try { const g = JSON.parse(sessionStorage.getItem('orc2')); if (g && PASSOS[g.passo] && g.d && g.it.every(x => porC[x.c])) { g.d.dados = g.d.dados || []; E = g; } } catch (e) {}
   const alvo = location.hash.slice(1).toUpperCase(), chegou = E.passo !== 'fim' && porC[alvo] ? por([alvo]) : [];
   if (!E.log.length) perguntar(); else if (chegou.length) dizer(`Adicionei: ${nomes(chegou)}.`); else pintar();
 }
