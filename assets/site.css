@@ -355,6 +355,12 @@ section.orc{padding:36px 0 72px;background:var(--nevoa)}.orc .w{display:grid;gri
   .duo,.entrada,.equipe,.series,.passos.c3,.prods.c3{grid-template-columns:1fr}
   .ent{padding:32px 24px}
 }
+/* materiais grátis: destaque no menu e janela de liberação */
+nav.pri a.dest{color:var(--acao);font-weight:600}
+#gate{margin:auto;border:0;padding:0;width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto}#gate::backdrop{background:rgba(14,36,51,.65)}
+#gate form.vis{padding:28px 24px}#gate h2{font-size:28px;margin:6px 0 8px}#gate .lbl{color:var(--acao)}
+.g-ac{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.g-x{min-height:44px;padding:0 18px;background:none;border:1px solid var(--linha);font:inherit;color:var(--texto);cursor:pointer}
+@media (max-width:600px){#gate form.vis{grid-template-columns:1fr}}
 /* acessibilidade: foco visível, atalho, alvos de toque de 44 px */
 .skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--acao);color:#fff;padding:14px 18px;font-weight:500}.skip:focus{left:8px}
 main:focus{outline:0}

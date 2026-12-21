@@ -1,4 +1,11 @@
 // Politropo · comportamento comum a todas as páginas
+// materiais grátis: o 1º download pede e-mail e telefone, envia ao e-mail da Politropo e libera todos neste navegador
+const gd=document.getElementById('gate');if(gd){let alvo=null,liberado=false;try{liberado=!!localStorage.getItem('pt-lead')}catch(e){}
+  document.addEventListener('click',e=>{const a=e.target.closest('a[data-mat]');if(!a||liberado)return;e.preventDefault();alvo=a;gd.showModal()});
+  gd.querySelector('.g-x').onclick=()=>gd.close();
+  document.getElementById('fg').onsubmit=e=>{e.preventDefault();const f=e.target;
+    fetch('https://formsubmit.co/ajax/politropoengineering@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Download de material: '+alvo.dataset.mat,_template:'table',email:f.email.value,telefone:f.telefone.value,material:alvo.dataset.mat,pagina:location.pathname})}).catch(()=>{});
+    liberado=true;try{localStorage.setItem('pt-lead',f.email.value)}catch(e){}gd.close();alvo.click()}}
 const hd=document.getElementById('topo');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>10),{passive:true});
 const mb=document.querySelector('.menu'),menu=ab=>{document.body.classList.toggle('ab',ab);mb.setAttribute('aria-expanded',ab);mb.setAttribute('aria-label',ab?'Fechar menu':'Abrir menu')};mb.onclick=()=>menu(!document.body.classList.contains('ab'));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('ab')){menu(false);mb.focus()}});
