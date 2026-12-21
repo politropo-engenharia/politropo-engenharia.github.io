@@ -12,7 +12,7 @@ document.querySelectorAll('.abas button').forEach(b=>b.onclick=()=>abre(b.datase
 async function enviar(assunto,texto,email,btn,diz){
   const url='https://formsubmit.co/ajax/politropoengineering@gmail.com';
   if(url){btn.disabled=true;diz('Enviando…');
-    const ok=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...(email&&{email}),_subject:assunto,mensagem:texto}),signal:AbortSignal.timeout(15000)}).then(r=>r.ok?r.json():{}).then(j=>j.success===true||j.success==='true'||j.ok===true,()=>false); // FormSubmit responde 200 também quando ainda falta ativar
+    const ok=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:assunto,_template:'table',...(email&&{email}),message:texto}),signal:AbortSignal.timeout(15000)}).then(r=>r.ok?r.json():{}).then(j=>j.success===true||j.success==='true'||j.ok===true,()=>false); // FormSubmit responde 200 também quando ainda falta ativar
     btn.disabled=false;if(ok){diz('Pedido enviado. A Politropo responde pelo contato que você informou.');return true}}
   // links de e-mail muito longos são cortados: o texto grande vai copiado, para colar
   let corpo=texto,cabe=encodeURIComponent(texto).length<1800,cop=true;
