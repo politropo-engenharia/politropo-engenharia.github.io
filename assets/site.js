@@ -12,9 +12,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.cont
 document.querySelectorAll('nav.pri a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('ab');mb.setAttribute('aria-expanded',false)}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv,.cota').forEach(el=>io.observe(el));
-// abas de produtos na página inicial
-const abre=t=>{document.querySelectorAll('.abas button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.prods[id^=tab-]').forEach(p=>p.classList.toggle('v',p.id==='tab-'+t))};
-document.querySelectorAll('.abas button').forEach(b=>b.onclick=()=>abre(b.dataset.t));
 // envia um pedido: direto pelo serviço de formulários (FORM) ou, sem ele ou se falhar, pelo e-mail do cliente
 async function enviar(assunto,texto,email,btn,diz){
   const url='https://formsubmit.co/ajax/politropoengineering@gmail.com';
@@ -28,7 +25,7 @@ async function enviar(assunto,texto,email,btn,diz){
   location.href='mailto:politropoengineering@gmail.com?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(corpo);return false}
 const fv=document.getElementById('fv');if(fv)fv.onsubmit=async e=>{e.preventDefault();
   const d=new FormData(fv),t=[...d].filter(([,v])=>v).map(([k,v])=>k+': '+v).join('\n');
-  if(await enviar('Agendar visita - '+d.get('empresa'),t,d.get('email'),fv.querySelector('[type=submit]'),x=>{document.getElementById('av').textContent=x}))fv.reset()};
+  if(await enviar('Contratar '+d.get('produto')+' - '+d.get('empresa'),t,d.get('email'),fv.querySelector('[type=submit]'),x=>{document.getElementById('av').textContent=x}))fv.reset()};
 // cookies: nada de medição antes do "Aceitar"; quem rejeita depois de aceitar tem os cookies do Google apagados
 const ck=document.querySelector('.ck'),MED='';let v=null;try{v=localStorage.getItem('ck')}catch(e){}
 const medir=()=>{if(!MED||window.medindo)return;window.medindo=1;const s=document.createElement('script');s.async=true;
