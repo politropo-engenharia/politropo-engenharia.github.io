@@ -297,9 +297,9 @@ table.spec{width:100%;border-collapse:collapse;font-size:15.5px;border-top:1px s
 .ent{background:#fff;padding:44px 40px;border:1px solid var(--linha);display:flex;flex-direction:column;transition:border-color .25s}
 .ent:hover{border-color:var(--acao)}
 .ent.esc{background:var(--grafite);color:#fff;border-color:var(--grafite)}
-.ent h4{font-size:clamp(28px,2.6vw,38px);font-weight:300;line-height:1.12;margin:18px 0 12px}.ent>.valor{color:var(--texto);font-size:26px;margin:0 0 20px}.ent.esc>.valor{color:#fff}
+.ent h4{font-size:clamp(28px,2.6vw,38px);font-weight:300;line-height:1.12;margin:18px 0 12px}
 h3.gr{font-size:24px;font-weight:400;margin:56px 0 20px}.gr small{display:block;font:400 16px/1.5 Barlow;color:var(--suave);margin-top:6px}
-.entrada.m3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.m3 .ent{padding:32px 28px}.m3 .ent h4{font-size:26px;margin-top:0}.m3 .ent>p:not(.valor){flex:1;margin-bottom:24px}
+.entrada.m3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.m3 .ent{padding:32px 28px}.m3 .ent h4{font-size:26px;margin-top:0}.m3 .ent>p{flex:1;margin-bottom:24px}
 .aviso{border-left:3px solid var(--acao);background:var(--nevoa);padding:14px 18px;margin-top:24px;font-size:15.5px}.metodo .aviso{background:#fff}
 .ent>p{color:var(--suave)}.ent.esc>p{color:#AFC0CC}
 .ent ul{list-style:none;margin:26px 0 30px;font-size:15px;color:var(--suave);flex:1}
@@ -315,7 +315,6 @@ h3.gr{font-size:24px;font-weight:400;margin:56px 0 20px}.gr small{display:block;
 .faq details p{padding:0 0 24px;color:var(--suave);max-width:70ch}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ck-pref{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
-.prod .pr,.valor{font:500 20px/1.2 Barlow;color:var(--texto);margin-top:14px}.ph .valor{color:#fff;font-size:26px}.valor small{font:400 15px Barlow;opacity:.8}
 .rod{grid-template-columns:1.6fr repeat(3,1fr);gap:32px}
 .form-luz form.vis{border:1px solid var(--linha)}
 .form-luz form.vis button{background:var(--acao);color:#fff;border-color:var(--acao);justify-content:space-between;cursor:pointer;grid-column:1/-1}

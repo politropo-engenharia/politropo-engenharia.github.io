@@ -25,7 +25,7 @@ async function enviar(assunto,texto,email,btn,diz){
   location.href='mailto:politropoengineering@gmail.com?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(corpo);return false}
 const fv=document.getElementById('fv');if(fv)fv.onsubmit=async e=>{e.preventDefault();
   const d=new FormData(fv),t=[...d].filter(([,v])=>v).map(([k,v])=>k+': '+v).join('\n');
-  if(await enviar('Contratar '+d.get('produto')+' - '+d.get('empresa'),t,d.get('email'),fv.querySelector('[type=submit]'),x=>{document.getElementById('av').textContent=x}))fv.reset()};
+  if(await enviar('Proposta: '+d.get('produto')+' - '+d.get('empresa'),t,d.get('email'),fv.querySelector('[type=submit]'),x=>{document.getElementById('av').textContent=x}))fv.reset()};
 // cookies: nada de medição antes do "Aceitar"; quem rejeita depois de aceitar tem os cookies do Google apagados
 const ck=document.querySelector('.ck'),MED='';let v=null;try{v=localStorage.getItem('ck')}catch(e){}
 const medir=()=>{if(!MED||window.medindo)return;window.medindo=1;const s=document.createElement('script');s.async=true;
