@@ -293,12 +293,14 @@ table.spec{width:100%;border-collapse:collapse;font-size:15.5px;border-top:1px s
 .spec th,.spec td{text-align:left;padding:16px 0;border-bottom:1px solid var(--linha);vertical-align:top}
 .spec th{font:500 12px/1.5 Barlow;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);width:38%;padding-right:20px}
 .nota-c{font-size:13px;color:var(--suave);margin-top:16px}
-/* uma coluna com 1 produto, duas a partir de 2 */
 .entrada{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
-.ent{padding:44px 40px;border:1px solid var(--linha);display:flex;flex-direction:column;transition:border-color .25s}
+.ent{background:#fff;padding:44px 40px;border:1px solid var(--linha);display:flex;flex-direction:column;transition:border-color .25s}
 .ent:hover{border-color:var(--acao)}
 .ent.esc{background:var(--grafite);color:#fff;border-color:var(--grafite)}
-.ent h3{font-size:clamp(30px,3vw,42px);font-weight:300;line-height:1.12;margin:18px 0 12px}.ent.esc>.valor{color:#fff;font-size:26px;margin:0 0 20px}
+.ent h4{font-size:clamp(28px,2.6vw,38px);font-weight:300;line-height:1.12;margin:18px 0 12px}.ent>.valor{color:var(--texto);font-size:26px;margin:0 0 20px}.ent.esc>.valor{color:#fff}
+h3.gr{font-size:24px;font-weight:400;margin:56px 0 20px}.gr small{display:block;font:400 16px/1.5 Barlow;color:var(--suave);margin-top:6px}
+.entrada.m3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.m3 .ent{padding:32px 28px}.m3 .ent h4{font-size:26px;margin-top:0}.m3 .ent>p:not(.valor){flex:1;margin-bottom:24px}
+.aviso{border-left:3px solid var(--acao);background:var(--nevoa);padding:14px 18px;margin-top:24px;font-size:15.5px}.metodo .aviso{background:#fff}
 .ent>p{color:var(--suave)}.ent.esc>p{color:#AFC0CC}
 .ent ul{list-style:none;margin:26px 0 30px;font-size:15px;color:var(--suave);flex:1}
 .ent.esc ul{color:#C9D5DD}.ent li{padding:6px 0;break-inside:avoid}.ent li b{font-weight:500;color:var(--acao);margin-right:8px}.ent.esc li b{color:var(--ciano)}
