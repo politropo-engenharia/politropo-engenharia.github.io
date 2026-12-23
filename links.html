@@ -3,171 +3,177 @@
 <title>Politropo Engenharia · Links</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Descubra onde a sua fábrica perde dinheiro. Raio-X da Fábrica, versão online e materiais grátis da Politropo Engenharia.">
-<meta name="theme-color" content="#0E2433">
+<meta name="theme-color" content="#05080A">
 <meta property="og:title" content="Politropo Engenharia · Links"><meta property="og:description" content="Descubra onde a sua fábrica perde dinheiro. Raio-X da Fábrica, versão online e materiais grátis da Politropo Engenharia."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://politropo-engenharia.github.io/img/compartilhar.jpg"><meta property="og:url" content="https://politropo-engenharia.github.io/links.html"><link rel="canonical" href="https://politropo-engenharia.github.io/links.html">
 <link rel="icon" href="img/simbolo.svg">
 <link rel="stylesheet" href="assets/fontes.css">
 <style>
-:root{color-scheme:light;--grafite:#0E2433;--marinho:#1F4A6B;--acao:#1E5BB8;--ciano:#4CC3DC;--linha:#D5DADF;--suave:#5B6670}
+:root{color-scheme:dark;--fundo:#05080A;--janela:#0C1216;--linha:#253038;--suave:#A9B4BC;--acao:#1E5BB8;--ciano:#4CC3DC}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--grafite);font:16px/1.45 Barlow,Arial,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration:none}
+body{margin:0;background:var(--fundo);color:#fff;font:16px/1.45 Barlow,Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}p,h1,h2{margin:0}
 :focus-visible{outline:3px solid var(--ciano);outline-offset:3px}
-header{background-color:var(--grafite);color:#fff;padding-top:18px;overflow:hidden;
-  background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:28px 28px}
-.in{max-width:620px;margin:auto;padding-inline:20px}
-.marca{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
-.marca svg{width:32px;height:34px}
-h1{font:600 clamp(32px,8.6vw,48px)/1.05 "Barlow Semi Condensed",Barlow,Arial,sans-serif;margin:16px 0 0;text-wrap:balance}
-#linha{display:block;width:100%;max-width:760px;margin:0 auto;height:auto}
-#linha g,#linha path,#linha rect,#linha circle{vector-effect:non-scaling-stroke}
-.t{fill:none;stroke:#fff;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-.f{fill:var(--grafite)}
-.fino{stroke-width:1.6;stroke:#9DB2C2}
-.c{fill:var(--ciano);stroke:none}
-.parte{transition:opacity .3s}
-.sel .parte{opacity:.3}
-.sel .parte.on{opacity:1}
-.peca{animation:monta .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
-@keyframes monta{from{opacity:0;transform:translate(var(--x,0),var(--y,0))}}
-#cursor{transition:transform .5s cubic-bezier(.3,.8,.3,1)}
-.pilares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pilares button{min-height:44px;font:600 16px Barlow,Arial,sans-serif;color:#fff;background:var(--marinho);border:0;border-radius:4px;cursor:pointer;padding:6px}
-.pilares button[aria-pressed=true]{background:var(--ciano);color:var(--grafite)}
-#frase{margin:0;padding:12px 0 18px;min-height:76px;color:#D9E3EA}
-main{padding-block:20px 28px}
-nav{display:grid;gap:10px}
-nav a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 18px;border:1px solid var(--linha);border-radius:4px;transition:border-color .15s,background .15s}
-nav b{display:block;font-weight:600;font-size:18px;line-height:1.25}
-nav span{color:var(--suave);font-size:15px;overflow-wrap:anywhere}
-nav svg{width:20px;flex:none;fill:none;stroke:var(--acao);stroke-width:2}
-nav a:hover{border-color:var(--acao)}
-nav a.um{background:var(--acao);border-color:var(--acao);color:#fff;min-height:76px}
-nav a.um b{font-size:21px}nav a.um span{color:#E3ECF8}nav a.um svg{stroke:#fff}
-nav a.um:hover{background:#164a99}
-footer{color:var(--suave);font-size:14px;padding-bottom:28px}
+#malha{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+header{display:grid;justify-items:center;text-align:center;padding:14px 20px 34px}
+#simbolo{width:196px;height:196px;border-radius:50%;border:1px solid var(--linha);background:#080D10;cursor:pointer;touch-action:pan-y;padding:0;display:block}
+#simbolo canvas{width:100%;height:100%;display:block;border-radius:50%}
+h1{font:600 clamp(34px,10vw,60px)/1 "Barlow Semi Condensed",Barlow,Arial,sans-serif;margin-top:16px}
+.frase{font-size:19px;color:#DDE4E8;margin:10px 0 20px;max-width:22em;text-wrap:balance}
+.pilula{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:99px;background:#fff;color:#0A1014;font-weight:600;font-size:17px;transition:background .15s}
+.pilula:hover{background:#D9E3EA}
+.azul{background:var(--acao);color:#fff}.azul:hover{background:#164a99}
+main{display:grid;gap:20px;max-width:1180px;margin:auto;padding:0 14px 28px}
+.cartao{display:flex;flex-direction:column;background:var(--janela);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.barra{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-bottom:1px solid var(--linha)}
+.barra i{width:10px;height:10px;border-radius:50%;background:#3A464E}
+.barra span{margin:0 auto;padding-right:44px;font-size:14px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cena{position:relative;aspect-ratio:4/3;overflow:hidden;background:#070B0E;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cena canvas{display:block;width:100%;height:100%}
+.celula{aspect-ratio:16/10;cursor:none}
+#eng{cursor:grab}
+.js .cena{filter:grayscale(1) brightness(.4);transition:filter .9s}.js .vista .cena{filter:none}
+.dica{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:4px 12px;border-radius:99px;background:#05080AD9;font-size:14px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.mexeu .dica{opacity:0}
+.perdas{padding:14px 18px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:6px 14px;border-radius:99px;border:1px solid #4A5861;background:none;color:#fff;font:500 15px Barlow,Arial,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--ciano);color:var(--ciano)}
+#fala{min-height:3em;margin-top:12px;color:#DDE4E8}#fala b{color:var(--ciano);font-weight:600;margin-right:6px}
+.txt{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;padding:18px;flex:1;align-content:space-between}
+.tecla{display:grid;place-items:center;width:52px;height:52px;border-radius:13px;background:linear-gradient(160deg,#36434B,#141C21 60%);border:1px solid #55646E;box-shadow:inset 0 1px 0 #FFFFFF40,inset 0 -3px 5px #00000066}
+.tecla svg{width:25px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h2{font:600 24px/1.1 "Barlow Semi Condensed",Barlow,Arial,sans-serif}
+.tag{color:var(--suave);font-size:15px}
+.desc,.txt .pilula{grid-column:1/-1}.desc{color:#DDE4E8;margin:4px 0 10px}
+.oee{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;padding:14px 18px;align-content:center}
+.anel{display:grid;place-content:center;text-align:center;width:112px;height:112px;border-radius:50%;background:radial-gradient(closest-side,#070B0E 80%,transparent 81%),conic-gradient(var(--ciano) var(--v,65%),#263138 0)}
+.anel b{font:600 32px/1 "Barlow Semi Condensed",Barlow,sans-serif}.anel span,.nota{font-size:14px;color:var(--suave)}
+.ctl{display:grid}.ctl label{display:grid;grid-template-columns:1fr auto;font-size:15px}
+.ctl input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:#fff;touch-action:pan-y}
+.nota{grid-column:1/-1;margin-top:6px}
+.outros{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;padding:0 20px}
+.outros a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#5C6A73}
+footer{text-align:center;color:var(--suave);font-size:14px;padding:10px 20px 32px}
 @media(min-width:900px){
-  body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100vh}
-  header{grid-row:1/3;display:grid;align-content:space-evenly;padding-block:32px}
-  header .in{width:100%}
-  main{align-self:end;width:100%}footer{align-self:start;width:100%}
-  main{padding-top:40px}
+  main{grid-template-columns:repeat(3,minmax(0,1fr))}.largo{grid-column:1/-1}
+  .largo{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-rows:auto 1fr auto}
+  .largo .barra{grid-column:1/-1}.largo .cena{grid-row:2/4}.largo .perdas{padding-top:24px}.largo h2{font-size:32px}
+  #simbolo{width:230px;height:230px}
 }
-@media(prefers-reduced-motion:reduce){.peca{animation:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
+<script>document.documentElement.classList.add('js')</script>
+<canvas id="malha" aria-hidden="true"></canvas>
 <header>
-  <div class="in">
-    <div class="marca">
-      <svg viewBox="10 15 822 845" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round"><path d="M150 35 400 180 245 272ZM150 35H620L400 180ZM400 180 620 35V305ZM620 35 812 312 620 305ZM620 312H812L620 575ZM405 435 620 312V575ZM360 578 405 435 620 575ZM220 325 345 460 130 585ZM130 585 345 460 240 840ZM30 840 130 585 240 840Z"/></g><path d="M220 325 438 215 345 460Z" fill="#4CC3DC"/></svg>
-      Politropo Engenharia
-    </div>
-    <h1>Descubra onde a sua fábrica perde dinheiro</h1>
-  </div>
-  <svg id="linha" viewBox="0 0 640 392" role="img" aria-label="Desenho técnico de uma linha de produção: esteira com caixas, prensa e robô que empilha">
-    <path class="t fino peca" d="M0 350H640"/>
-    <!-- esteira = processo -->
-    <g class="parte" data-p="0"><g class="peca" style="--x:-160px;--d:.1s">
-      <path class="t f" d="M-20 244H412A17 17 0 0 1 412 278H-20Z"/>
-      <circle class="t" cx="412" cy="261" r="8"/>
-      <path class="t" d="M60 278V350M340 278V350M48 350H72M328 350H352"/><path class="t fino" d="M60 320H340"/>
-      <g id="roletes"></g>
-    </g></g>
-    <g class="parte" data-p="0"><g class="peca" style="--y:-70px;--d:.75s" id="caixas"></g></g>
-    <!-- prensa = máquina -->
-    <g class="parte" data-p="1">
-      <g class="peca" style="--y:-60px;--d:.6s"><g id="haste"><path class="t" d="M185 50V146"/><rect class="t f" x="157" y="146" width="56" height="14"/></g></g>
-      <g class="peca" style="--y:-120px;--d:.35s">
-        <path class="t" d="M128 244V70M242 244V70"/>
-        <rect class="t f" x="116" y="52" width="138" height="24"/>
-        <rect class="t f" x="165" y="16" width="40" height="84"/>
-        <path class="t fino" d="M165 30H205M165 86H205M205 40H226V52M140 76V244M230 76V244"/>
-      </g>
-    </g>
-    <!-- robô = automação -->
-    <g class="parte" data-p="2">
-      <g class="peca" style="--y:90px;--d:.45s"><path class="t f" d="M487 350 497 262H533L543 350Z"/><path class="t fino" d="M493 300H537"/><path class="t" d="M562 338H628M570 338V350M595 338V350M620 338V350"/></g>
-      <g class="peca" style="--x:160px;--y:-60px;--d:.65s">
-        <g id="carga"></g>
-        <path class="t f" id="b2"/><path class="t f" id="b1"/>
-        <circle class="t f" cx="515" cy="250" r="17"/><circle class="c" cx="515" cy="250" r="5"/>
-        <circle class="t f" id="cot" r="12"/><g id="garra"><circle class="t f" r="8"/><path class="t" d="M0 8V12M-20 20V12H20V20"/></g>
-      </g>
-    </g>
-    <!-- cota da marca: o cursor aponta para a parte escolhida -->
-    <g class="peca" style="--d:.9s"><path d="M24 376H616M24 366V386M616 366V386" fill="none" stroke="#4CC3DC" stroke-width="2.5"/>
-      <g id="cursor" style="transform:translate(590px,376px)"><path class="c" d="M-13 0 13 -12V12Z"/></g></g>
-  </svg>
-  <div class="in">
-    <div class="pilares" role="group" aria-label="Partes da linha">
-      <button id="p0" aria-pressed="false">Processo</button><button id="p1" aria-pressed="false">Máquina</button><button id="p2" aria-pressed="false">Automação</button>
-    </div>
-    <p id="frase" aria-live="polite">Toque em uma parte da linha para ver onde a perda costuma estar.</p>
-  </div>
+  <button id="simbolo" aria-label="Símbolo da Politropo. Toque para desmontar e montar"><canvas width="460" height="460"></canvas></button>
+  <h1>Politropo Engenharia</h1>
+  <p class="frase">Descubra onde a sua fábrica perde dinheiro</p>
+  <a class="pilula azul" href="https://politropo-engenharia.github.io/raio-x-da-fabrica.html">Quero o Raio-X da Fábrica</a>
 </header>
-<main class="in"><nav aria-label="Links" id="links"></nav></main>
-<footer class="in">Engenharia para pequena e média indústria</footer>
+<main>
+<article class="cartao largo">
+  <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>raio-x-da-fabrica</span></div>
+  <div class="cena celula" id="celula"><canvas id="cv" width="1280" height="800" role="img" aria-label="Célula de produção em 3D: esteira, prensa e robô trabalhando. Uma lente de raio-X mostra os mecanismos por dentro."></canvas>
+    <p class="dica" id="dica">Toque ou arraste a lente e ache as 5 perdas</p></div>
+  <div class="perdas"><div class="chips" role="group" aria-label="Levar a lente até uma perda"><button data-i="0" aria-pressed="false">Espera</button><button data-i="1" aria-pressed="false">Parada</button><button data-i="2" aria-pressed="false">Refugo</button><button data-i="3" aria-pressed="false">Energia</button><button data-i="4" aria-pressed="false">Estoque</button></div>
+    <p id="fala" aria-live="polite"><b>0 de 5</b> Cada perda está escondida em um ponto da célula.</p></div>
+  <div class="txt"><span class="tecla" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21"/></svg></span>
+    <div><h2>Raio-X da Fábrica</h2><p class="tag">Visita presencial</p></div>
+    <p class="desc">Uma visita e até 5 perdas calculadas em reais.</p>
+    <a class="pilula azul" href="https://politropo-engenharia.github.io/raio-x-da-fabrica.html">Quero o Raio-X da Fábrica</a></div>
+</article>
+<article class="cartao ">
+  <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>ponto-de-eficiencia-online</span></div>
+  <div class="cena" id="eng" tabindex="0" role="slider" aria-label="Girar as engrenagens" aria-valuemin="0" aria-valuemax="95" aria-valuenow="0"><canvas id="cve" width="800" height="600"></canvas><p class="dica">Arraste para girar</p></div>
+  <div class="txt"><span class="tecla" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 11 21 7.5V16.5L15 13"/></svg></span>
+    <div><h2>Ponto de Eficiência Online</h2><p class="tag">3 videochamadas, sem visita</p></div>
+    <p class="desc">Você mostra a operação pela câmera e recebe por onde começar.</p>
+    <a class="pilula" href="https://politropo-engenharia.github.io/ponto-de-eficiencia-online.html">Ver como funciona</a></div>
+</article>
+<article class="cartao ">
+  <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>biblioteca</span></div>
+  <div class="cena oee"><div class="anel" id="anel"><b id="tot">65%</b><span>OEE</span></div>
+    <div class="ctl"><label><span>Disponibilidade</span><output id="o0">85%</output><input type="range" id="r0" min="30" max="100" value="85"></label><label><span>Desempenho</span><output id="o1">80%</output><input type="range" id="r1" min="30" max="100" value="80"></label><label><span>Qualidade</span><output id="o2">95%</output><input type="range" id="r2" min="30" max="100" value="95"></label></div><p class="nota">Valores de exemplo. Mexa e veja a conta.</p></div>
+  <div class="txt"><span class="tecla" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3V15M7 10l5 5 5-5M4 20H20"/></svg></span>
+    <div><h2>Materiais grátis</h2><p class="tag">Tabelas e guias para baixar</p></div>
+    <p class="desc">OEE, NR-12, vazamentos de ar e automação.</p>
+    <a class="pilula" href="https://politropo-engenharia.github.io/biblioteca.html">Baixar materiais</a></div>
+</article>
+<article class="cartao ">
+  <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>instagram.com/politropo.engenharia</span></div>
+  <div class="cena" id="onda"><canvas id="cvo" width="800" height="600" aria-hidden="true"></canvas><p class="dica">Passe o dedo</p></div>
+  <div class="txt"><span class="tecla" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/></svg></span>
+    <div><h2>Instagram</h2><p class="tag">@politropo.engenharia</p></div>
+    <p class="desc">Como as máquinas funcionam e onde a fábrica perde dinheiro.</p>
+    <a class="pilula" href="https://www.instagram.com/politropo.engenharia/">Abrir o Instagram</a></div>
+</article>
+</main>
+<nav class="outros" aria-label="Outros links"><a href="https://politropo-engenharia.github.io/">Conheça o site da Politropo</a><a href="mailto:politropoengineering@gmail.com">politropoengineering@gmail.com</a></nav>
+<footer>Engenharia para pequena e média indústria. Cenas em 3D de uma célula de exemplo.</footer>
 <script>
 {
-const S='https://politropo-engenharia.github.io/';
-const LINKS=[
-  ['Quero o Raio-X da Fábrica','Uma visita e até 5 perdas calculadas em reais',S+'raio-x-da-fabrica.html'],
-  ['Ponto de Eficiência Online','3 videochamadas, sem visita',S+'ponto-de-eficiencia-online.html'],
-  ['Materiais grátis','OEE, NR-12, vazamentos de ar e automação',S+'biblioteca.html'],
-  ['Conheça a Politropo','Site e todos os produtos',S],
-  ['Instagram','@politropo.engenharia','https://www.instagram.com/politropo.engenharia/'],
-  ['E-mail','politropoengineering@gmail.com','mailto:politropoengineering@gmail.com']];
-const $=i=>document.getElementById(i);
-$('links').innerHTML=LINKS.map(([t,d,u],i)=>`<a href="${u}"${i?'':' class="um"'}><div><b>${t}</b><span>${d}</span></div><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17M11 4l6 6-6 6"/></svg></a>`).join('');
+const $=i=>document.getElementById(i),parado=matchMedia('(prefers-reduced-motion:reduce)').matches,lim=(v,a,b)=>Math.min(b,Math.max(a,v));
+// anima só o que está na tela
+const anima=(el,f)=>{let v=false,id=0;const q=t=>{id=0;f(t);if(v&&!document.hidden)id=requestAnimationFrame(q)},liga=()=>{if(v&&!id&&!document.hidden)id=requestAnimationFrame(q)};
+  new IntersectionObserver(e=>{v=e[0].isIntersecting;liga()}).observe(el);document.addEventListener('visibilitychange',liga)};
+const pos=(el,e)=>{const r=el.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vista');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.cartao').forEach(c=>io.observe(c));
 
-// --- destaque das três partes ---
-const FRASES=['Processo: espera, refugo e estoque parado entre uma etapa e outra.','Máquina: paradas, manutenção fora de hora e proteção que falta.','Automação: tarefa repetida, feita à mão, que um sistema pode assumir.'];
-const X=[60,185,515],inicio=$('frase').textContent,svg=$('linha');
-let sel=-1;
-[0,1,2].forEach(i=>$('p'+i).onclick=()=>{
-  sel=sel===i?-1:i;
-  svg.classList.toggle('sel',sel>=0);
-  svg.querySelectorAll('.parte').forEach(g=>g.classList.toggle('on',+g.dataset.p===sel));
-  [0,1,2].forEach(k=>$('p'+k).setAttribute('aria-pressed',k===sel));
-  $('cursor').style.transform=`translate(${sel<0?590:X[sel]}px,376px)`;
-  $('frase').textContent=sel<0?inicio:FRASES[sel];
-});
+// --- malha de caracteres do fundo ---
+{const c=$('malha'),x=c.getContext('2d'),L='01+·/:';let W,H,ult=0;
+ const des=t=>{x.clearRect(0,0,W,H);x.font='12px monospace';for(let j=0;j*22<H;j++)for(let i=0;i*22<W;i++){const s=Math.sin(i*.55+t*.5)*Math.cos(j*.45-t*.35);x.fillStyle=`rgba(150,175,190,${.05+.10*Math.max(0,s)})`;x.fillText(L[(i*7+j*13+Math.floor(t*.7+s*2+9))%L.length],i*22+5,j*22+15)}};
+ const tam=()=>{if(W===innerWidth&&H>=innerHeight)return;W=c.width=innerWidth;H=c.height=innerHeight+90;des(0)};tam();addEventListener('resize',tam);
+ if(!parado){const q=t=>{if(t-ult>110){ult=t;des(t/1000)}requestAnimationFrame(q)};requestAnimationFrame(q)}}
 
-// --- a linha trabalhando: um ciclo de 4 s ---
-const caixa='<rect class="t f" x="-22" y="0" width="44" height="40"/><path class="t fino" d="M-22 12H22"/><path class="c" d="M-8 33 9 20 4 35Z"/>';
-$('caixas').innerHTML=[0,1,2,3].map(()=>`<g>${caixa}</g>`).join('');
-$('carga').innerHTML=caixa;
-$('roletes').innerHTML=[0,1,2,3,4,5,6].map(i=>`<path class="t fino" d="M${20+i*58} 254V268"/>`).join('');
-const cx=[...$('caixas').children],lim=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)};
-const mv=(e,x,y)=>e.setAttribute('transform',`translate(${x} ${y})`);
-const elo=(e,x1,y1,x2,y2,r)=>{const a=Math.atan2(y2-y1,x2-x1),s=Math.sin(a)*r,c=Math.cos(a)*r;e.setAttribute('d',`M${x1-s} ${y1+c}L${x2-s*.7} ${y2+c*.7}L${x2+s*.7} ${y2-c*.7}L${x1+s} ${y1-c}Z`)};
-function quadro(t){
-  const p=lim(0,1,t);                                   // avanço da esteira
-  const prensa=lim(1.1,1.5,t)-lim(1.8,2.3,t);
-  cx.forEach((g,i)=>{
-    mv(g,-35+110*(i+p),204);
-    g.lastChild.style.opacity=i>1||(i===1&&t>1.5)?1:0;  // marca ciano = peça pronta
-    g.style.opacity=i===3&&t>=1.3?0:1;                  // o robô pegou
-  });
-  mv($('haste'),0,44*prensa);
-  const ida=lim(1.3,2.5,t),volta=lim(2.8,3.8,t),k=ida-volta;
-  // o punho gira por cima do robô; esticado na vertical (k=V), o cotovelo troca de lado sem salto
-  const sx=515,sy=250,L=100,A0=-2.601,A1=.337,R0=128.3,R1=84.8,V=(-Math.PI/2-A0)/(A1-A0);
-  const a=A0+(A1-A0)*k,r0=k<V?R0:R1,d=r0+(2*L-r0)*Math.sin(Math.PI/2*(k<V?k/V:(1-k)/(1-V)))**3;
-  const wx=sx+Math.cos(a)*d,wy=sy+Math.sin(a)*d,h=Math.sqrt(Math.max(0,L*L-d*d/4)),l=k<V?-1:1;
-  const ex=(sx+wx)/2+l*Math.sin(a)*h,ey=(sy+wy)/2-l*Math.cos(a)*h;
-  elo($('b1'),sx,sy,ex,ey,12);elo($('b2'),ex,ey,wx,wy,9);
-  mv($('cot'),ex,ey);mv($('garra'),wx,wy);
-  const solto=t>2.65;
-  mv($('carga'),solto?595:wx,solto?298:wy+20);
-  $('carga').style.opacity=t<1.3?0:1-lim(3.3,3.8,t);
-}
-const parado=matchMedia('(prefers-reduced-motion:reduce)').matches;
-quadro(parado?1.9:1);
-if(!parado){
-  let ini=0,vendo=true;
-  const io=new IntersectionObserver(e=>vendo=e[0].isIntersecting);io.observe(svg);
-  const laco=a=>{ini||=a+1700;if(vendo&&a>ini)quadro(((a-ini)/1000+1)%4);requestAnimationFrame(laco)};
-  requestAnimationFrame(laco);
-}
+// --- símbolo formado por caracteres: monta em 1,3 s, foge do dedo, desmonta no toque ---
+{const b=$('simbolo'),c=b.firstChild,x=c.getContext('2d'),P=new Path2D('M150 35 400 180 245 272ZM150 35H620L400 180ZM400 180 620 35V305ZM620 35 812 312 620 305ZM620 312H812L620 575ZM405 435 620 312V575ZM360 578 405 435 620 575ZM220 325 345 460 130 585ZM130 585 345 460 240 840ZM30 840 130 585 240 840Z'),F=new Path2D('M220 325 438 215 345 460Z');
+ const m=document.createElement('canvas');m.width=m.height=460;const y=m.getContext('2d',{willReadFrequently:true});y.translate(74,70);y.scale(.38,.38);y.translate(-10,-15);
+ const amostra=(f,p)=>{y.save();y.setTransform(1,0,0,1,0,0);y.clearRect(0,0,460,460);y.restore();f();const d=y.getImageData(0,0,460,460).data,r=[];for(let j=0;j<460;j+=p)for(let i=0;i<460;i+=p)if(d[(j*460+i)*4+3]>110)r.push([i,j]);return r};
+ y.lineWidth=24;y.lineJoin='round';const A=amostra(()=>y.stroke(P),7),B=amostra(()=>y.fill(F),7),K='0123456789+/<>';
+ const g=[...A.map(p=>[...p,0]),...B.map(p=>[...p,1])].map(([u,v,k])=>{const a=Math.random()*6.283,r=150+Math.random()*190;return{u,v,k,fx:230+Math.cos(a)*r,fy:230+Math.sin(a)*r,x:0,y:0,d:(k?.62:0)+Math.random()*.38,l:K[Math.random()*K.length|0]}});
+ g.forEach(p=>{p.x=p.fx;p.y=p.fy});let ini=0,montado=true,dedo=null;x.textAlign='center';x.textBaseline='middle';x.font='600 10px monospace';
+ const des=t=>{ini||=t;const s=(t-ini)/1300;x.clearRect(0,0,460,460);for(const p of g){const e=parado?1:lim((s-p.d*.75)/.25,0,1),k=montado?e:1-e,h=k*k*(3-2*k);let X=p.fx+(p.u-p.fx)*h,Y=p.fy+(p.v-p.fy)*h;
+   if(dedo){const dx=X-dedo[0]*460,dy=Y-dedo[1]*460,q=Math.hypot(dx,dy)||1;if(q<80){X+=dx/q*(80-q)*.7;Y+=dy/q*(80-q)*.7}}
+   p.x+=(X-p.x)*(parado?1:.35);p.y+=(Y-p.y)*(parado?1:.35);x.fillStyle=p.k?'#4CC3DC':'#fff';x.globalAlpha=.25+.75*h;x.fillText(p.l,p.x,p.y)}
+   if(!montado&&s>1.15){montado=true;ini=t}};
+ b.onpointermove=e=>dedo=pos(b,e);b.onpointerleave=b.onpointercancel=()=>dedo=null;b.onclick=()=>{if(!parado){montado=false;ini=0}};
+ parado?des(1):anima(b,des)}
+
+// --- célula: um vídeo com duas metades (em cima por fora, embaixo por dentro); a lente mostra a de baixo no mesmo quadro ---
+{const el=$('celula'),c=$('cv'),x=c.getContext('2d'),W=c.width,H=c.height,foto=new Image,v=document.createElement('video');
+ const PT=[[0.078, 0.61], [0.5, 0.715], [0.29, 0.612], [0.2875, 0.26], [0.54, 0.46]],FR=['Espera: peça parada na esteira é tempo já pago.','Parada: motor sem manutenção para a linha na pior hora.','Refugo: peça refeita gasta material e tempo duas vezes.','Energia: vedação gasta deixa o ar comprimido escapar.','Estoque: caixa cheia no canto é dinheiro parado.'];
+ const bt=[...document.querySelectorAll('.chips button')],R=()=>W*(el.clientWidth<600?.19:.15);let alvo=[.42,.45],l=[...alvo],mexeu=false,achou=new Set;
+ foto.src='img/links/celula.webp';Object.assign(v,{muted:true,loop:true,playsInline:true,preload:'none'});v.setAttribute('playsinline','');v.src='img/links/celula.mp4';
+ const des=t=>{if(!mexeu&&!parado)alvo=[.45+.30*Math.sin(t/2600),.48+.13*Math.sin(t/1700)];
+   l[0]+=(alvo[0]-l[0])*(parado?1:.16);l[1]+=(alvo[1]-l[1])*(parado?1:.16);
+   const f=v.readyState>1&&(v.currentTime>0||!v.paused)?v:foto,w=f.videoWidth||f.naturalWidth,h=(f.videoHeight||f.naturalHeight)/2;if(!w)return;
+   const X=l[0]*W,Y=l[1]*H,r=R();x.drawImage(f,0,0,w,h,0,0,W,H);x.save();x.beginPath();x.arc(X,Y,r,0,7);x.clip();x.drawImage(f,0,h,w,h,0,0,W,H);x.restore();
+   x.lineWidth=5;x.strokeStyle='#fff';x.beginPath();x.arc(X,Y,r,0,7);x.stroke();x.lineWidth=3;x.strokeStyle='#4CC3DC';x.beginPath();for(let k=0;k<4;k++){const a=k*Math.PI/2,s=Math.sin(a),o=Math.cos(a);x.moveTo(X+o*(r-22),Y+s*(r-22));x.lineTo(X+o*(r+14),Y+s*(r+14))}x.stroke();
+   PT.forEach((p,i)=>{if(!achou.has(i))return;x.fillStyle='#4CC3DC';x.beginPath();x.arc(p[0]*W,p[1]*H,11,0,7);x.fill();x.lineWidth=3;x.strokeStyle='#05080A';x.stroke()})};
+ const marca=i=>{achou.add(i);bt[i].setAttribute('aria-pressed',true);$('fala').innerHTML=`<b>${achou.size} de 5</b> ${FR[i]}${achou.size===5?' Na sua fábrica, o Raio-X coloca cada uma em reais.':''}`};
+ let ult=-1;const vai=(p,i)=>{mexeu=true;el.classList.add('mexeu');alvo=[lim(p[0],0,1),lim(p[1],0,1)];
+   i??=PT.findIndex(q=>Math.hypot(q[0]-alvo[0],(q[1]-alvo[1])*H/W)<.07);if(i>=0&&i!==ult)marca(i);ult=i;if(parado)des(0)};
+ el.onpointerdown=e=>vai(pos(el,e));el.onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons)vai(pos(el,e))};
+ bt.forEach((b,i)=>b.onclick=()=>{ult=-1;vai(PT[i],i)});
+ foto.onload=()=>des(0);
+ if(!parado){anima(el,des);new IntersectionObserver(e=>e[0].isIntersecting?v.play().catch(()=>{}):v.pause(),{rootMargin:'150px'}).observe(el)}}
+
+// --- engrenagens: 96 quadros em uma folha 12 x 8; o arrasto gira ---
+{const el=$('eng'),x=$('cve').getContext('2d'),f=new Image;let n=0,vel=parado?0:.2,ant=null,W=0;
+ const des=()=>{if(ant===null)n+=vel+=((parado?0:.2)-vel)*.03;if(!W)return;const q=((Math.floor(n)%96)+96)%96;x.drawImage(f,q%12*W,(q/12|0)*W*.75,W,W*.75,0,0,800,600)};
+ const gira=d=>{n+=d;el.classList.add('mexeu');el.setAttribute('aria-valuenow',((Math.floor(n)%96)+96)%96);if(parado)des()};
+ f.onload=()=>{W=f.naturalWidth/12;des()};new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){f.src='img/links/engrenagens.webp';o.disconnect()}},{rootMargin:'400px'}).observe(el);
+ el.onpointerdown=e=>{ant=e.clientX;el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(ant===null)return;vel=(e.clientX-ant)*.25;gira(vel);ant=e.clientX};el.onpointerup=el.onpointercancel=()=>ant=null;
+ el.onkeydown=e=>{const d={ArrowRight:2,ArrowLeft:-2}[e.key];if(d){e.preventDefault();gira(d)}};if(!parado)anima(el,des)}
+
+// --- conta do OEE ---
+{const r=[0,1,2].map(i=>$('r'+i)),f=()=>{r.forEach((e,i)=>$('o'+i).textContent=e.value+'%');const t=Math.round(r.reduce((a,e)=>a*e.value/100,100));$('tot').textContent=t+'%';$('anel').style.setProperty('--v',t+'%')};r.forEach(e=>e.oninput=f);f()}
+
+// --- campo de pontos que responde ao toque ---
+{const el=$('onda'),x=$('cvo').getContext('2d');let d=[.5,.5],a=[.5,.5],m=false;
+ const des=t=>{if(!m)a=[.5+.3*Math.sin(t/1900),.5+.25*Math.cos(t/1500)];d[0]+=(a[0]-d[0])*.1;d[1]+=(a[1]-d[1])*.1;x.clearRect(0,0,800,600);
+  for(let j=0;j<15;j++)for(let i=0;i<20;i++){const X=20+i*40,Y=20+j*40,dx=X-d[0]*800,dy=Y-d[1]*600,q=Math.hypot(dx,dy),o=Math.exp(-q*q/22000),z=Math.sin(q/38-t/320)*o;x.fillStyle=o>.55?'#4CC3DC':`rgba(255,255,255,${.22+.6*o})`;x.beginPath();x.arc(X+dx/(q||1)*z*16,Y+dy/(q||1)*z*16,3+9*o,0,7);x.fill()}};
+ el.onpointerdown=el.onpointermove=e=>{m=true;a=pos(el,e);el.classList.add('mexeu')};parado?des(0):anima(el,des)}
 }
 </script></body></html>
