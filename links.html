@@ -19,9 +19,12 @@ header{display:grid;justify-items:center;text-align:center;padding:14px 20px 34p
 #simbolo canvas{width:100%;height:100%;display:block;border-radius:50%}
 h1{font:600 clamp(34px,10vw,60px)/1 "Barlow Semi Condensed",Barlow,Arial,sans-serif;margin-top:16px}
 .frase{font-size:19px;color:#DDE4E8;margin:10px 0 20px;max-width:22em;text-wrap:balance}
-.pilula{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:99px;background:#fff;color:#0A1014;font-weight:600;font-size:17px;transition:background .15s}
-.pilula:hover{background:#D9E3EA}
-.azul{background:var(--acao);color:#fff}.azul:hover{background:#164a99}
+.pilula{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:12px 26px;border-radius:99px;background:#fff;color:#0A1014;font-weight:600;font-size:20px;line-height:1.15;box-shadow:0 0 0 4px #FFFFFF1F,0 8px 26px #FFFFFF1A;transition:background .15s,transform .15s,box-shadow .15s}
+.pilula::after{content:"";flex:none;width:11px;height:11px;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg);transition:translate .15s}
+.pilula:hover{background:#D9E3EA;box-shadow:0 0 0 5px #FFFFFF33,0 8px 30px #FFFFFF2E}.pilula:hover::after{translate:4px 0}.pilula:active{transform:scale(.97)}
+.azul{background:var(--acao);color:#fff;min-height:66px;font-size:21px;border:2px solid #8FC0FF;box-shadow:0 0 0 4px #1E5BB866,0 8px 36px #3D86F099}
+.azul:hover{background:#2467CC;box-shadow:0 0 0 6px #1E5BB880,0 8px 42px #3D86F0CC}
+.azul{padding-inline:12px}header .pilula{width:100%;max-width:400px}
 main{display:grid;gap:20px;max-width:1180px;margin:auto;padding:0 14px 28px}
 .cartao{display:flex;flex-direction:column;background:var(--janela);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
 .barra{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-bottom:1px solid var(--linha)}
@@ -36,8 +39,8 @@ main{display:grid;gap:20px;max-width:1180px;margin:auto;padding:0 14px 28px}
 .mexeu .dica{opacity:0}
 .perdas{padding:14px 18px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:44px;padding:6px 14px;border-radius:99px;border:1px solid #4A5861;background:none;color:#fff;font:500 15px Barlow,Arial,sans-serif;cursor:pointer}
-.chips button[aria-pressed=true]{border-color:var(--ciano);color:var(--ciano)}
+.chips button{min-height:50px;padding:8px 18px;border-radius:99px;border:2px solid #8A9AA5;background:#1B262D;color:#fff;font:600 17px Barlow,Arial,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--ciano);background:var(--ciano);color:#05080A}.chips button:hover{border-color:#fff}
 #fala{min-height:3em;margin-top:12px;color:#DDE4E8}#fala b{color:var(--ciano);font-weight:600;margin-right:6px}
 .txt{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;padding:18px;flex:1;align-content:space-between}
 .tecla{display:grid;place-items:center;width:52px;height:52px;border-radius:13px;background:linear-gradient(160deg,#36434B,#141C21 60%);border:1px solid #55646E;box-shadow:inset 0 1px 0 #FFFFFF40,inset 0 -3px 5px #00000066}
@@ -51,8 +54,8 @@ h2{font:600 24px/1.1 "Barlow Semi Condensed",Barlow,Arial,sans-serif}
 .ctl{display:grid}.ctl label{display:grid;grid-template-columns:1fr auto;font-size:15px}
 .ctl input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:#fff;touch-action:pan-y}
 .nota{grid-column:1/-1;margin-top:6px}
-.outros{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;padding:0 20px}
-.outros a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#5C6A73}
+.outros{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:4px 14px 10px}
+.outros a{min-height:54px;display:inline-flex;align-items:center;justify-content:center;padding:8px 22px;border:2px solid #8A9AA5;border-radius:99px;background:#121B21;font-weight:600;font-size:17px;flex:0 1 340px}.outros a:hover{border-color:#fff}
 footer{text-align:center;color:var(--suave);font-size:14px;padding:10px 20px 32px}
 @media(min-width:900px){
   main{grid-template-columns:repeat(3,minmax(0,1fr))}.largo{grid-column:1/-1}
