@@ -4,7 +4,7 @@ const gd=document.getElementById('gate');if(gd){let alvo=null,liberado=false;try
   document.addEventListener('click',e=>{const a=e.target.closest('a[data-mat]');if(!a||liberado)return;e.preventDefault();alvo=a;gd.showModal()});
   gd.querySelector('.g-x').onclick=()=>gd.close();
   document.getElementById('fg').onsubmit=e=>{e.preventDefault();const f=e.target;
-    fetch('https://formsubmit.co/ajax/politropoengineering@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Download de material: '+alvo.dataset.mat,_template:'table',email:f.email.value,telefone:f.telefone.value,material:alvo.dataset.mat,pagina:location.pathname})}).catch(()=>{});
+    fetch('https://script.google.com/macros/s/AKfycbzhw7DmI8kHhMn4cve4cWHjmVIGqsJhQ3tH0J5HZYGEyQZoZ99OP0sGGVrNi-Rb6MEDDw/exec',{method:'POST',keepalive:true,body:JSON.stringify({assunto:'Download de material: '+alvo.dataset.mat,email:f.email.value,mensagem:'telefone: '+f.telefone.value+'\nmaterial: '+alvo.dataset.mat+'\npagina: '+location.pathname})}).catch(()=>{});
     liberado=true;try{localStorage.setItem('pt-lead',f.email.value)}catch(e){}gd.close();alvo.click()}}
 const hd=document.getElementById('topo');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>10),{passive:true});
 const mb=document.querySelector('.menu'),menu=ab=>{document.body.classList.toggle('ab',ab);mb.setAttribute('aria-expanded',ab);mb.setAttribute('aria-label',ab?'Fechar menu':'Abrir menu')};mb.onclick=()=>menu(!document.body.classList.contains('ab'));
@@ -12,11 +12,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.cont
 document.querySelectorAll('nav.pri a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('ab');mb.setAttribute('aria-expanded',false)}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv,.cota').forEach(el=>io.observe(el));
-// envia um pedido: direto pelo serviço de formulários (FORM) ou, sem ele ou se falhar, pelo e-mail do cliente
+// envia um pedido: direto pelo script do Google (FORM), sem cabeçalhos porque ele não aceita a consulta prévia (CORS) ou, sem ele ou se falhar, pelo e-mail do cliente
 async function enviar(assunto,texto,email,btn,diz){
-  const url='https://formsubmit.co/ajax/politropoengineering@gmail.com';
+  const url='https://script.google.com/macros/s/AKfycbzhw7DmI8kHhMn4cve4cWHjmVIGqsJhQ3tH0J5HZYGEyQZoZ99OP0sGGVrNi-Rb6MEDDw/exec';
   if(url){btn.disabled=true;diz('Enviando…');
-    const ok=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:assunto,_template:'table',...(email&&{email}),message:texto}),signal:AbortSignal.timeout(15000)}).then(r=>r.ok?r.json():{}).then(j=>j.success===true||j.success==='true'||j.ok===true,()=>false); // FormSubmit responde 200 também quando ainda falta ativar
+    const ok=await fetch(url,{method:'POST',body:JSON.stringify({assunto,email,mensagem:texto}),signal:AbortSignal.timeout(15000)}).then(r=>r.ok?r.json():{}).then(j=>j.success===true,()=>false);
     btn.disabled=false;if(ok){diz('Pedido enviado. A Politropo responde pelo contato que você informou.');return true}}
   // links de e-mail muito longos são cortados: o texto grande vai copiado, para colar
   let corpo=texto,cabe=encodeURIComponent(texto).length<1800,cop=true;
@@ -24,7 +24,8 @@ async function enviar(assunto,texto,email,btn,diz){
   diz((url?'O envio direto falhou. ':'')+'Abrimos o seu e-mail para politropoengineering@gmail.com. '+(cabe?'Confira e envie.':cop?'O documento foi copiado: cole na mensagem e envie.':'Copie o documento desta página, cole na mensagem e envie.')+' O pedido só chega depois que você enviar. Se nada abriu, escreva para esse endereço.');
   location.href='mailto:politropoengineering@gmail.com?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(corpo);return false}
 const fv=document.getElementById('fv');if(fv)fv.onsubmit=async e=>{e.preventDefault();
-  const d=new FormData(fv),t=[...d].filter(([,v])=>v).map(([k,v])=>k+': '+v).join('\n');
+  const ped=window.pedidoMontado?window.pedidoMontado():'';if(ped===null){document.getElementById('av').textContent='Escolha ao menos um item antes de enviar.';return}
+  const d=new FormData(fv),t=(ped?ped+'\n\nDados da fábrica:\n':'')+[...d].filter(([,v])=>v).map(([k,v])=>k+': '+v).join('\n');
   if(await enviar('Proposta: '+d.get('produto')+' - '+d.get('empresa'),t,d.get('email'),fv.querySelector('[type=submit]'),x=>{document.getElementById('av').textContent=x}))fv.reset()};
 // cookies: nada de medição antes do "Aceitar"; quem rejeita depois de aceitar tem os cookies do Google apagados
 const ck=document.querySelector('.ck'),MED='';let v=null;try{v=localStorage.getItem('ck')}catch(e){}
