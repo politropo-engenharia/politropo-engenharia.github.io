@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monte o seu serviço · Politropo Engenharia</title>
-<meta name="description" content="Escolha um serviço da Politropo, inclua ou retire itens e peça um orçamento para a sua fábrica.">
-<meta property="og:title" content="Monte o seu serviço · Politropo Engenharia"><meta property="og:description" content="Escolha um serviço da Politropo, inclua ou retire itens e peça um orçamento para a sua fábrica."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://politropo-engenharia.github.io/img/compartilhar.jpg"><meta property="og:url" content="https://politropo-engenharia.github.io/monte-seu-servico.html"><link rel="canonical" href="https://politropo-engenharia.github.io/monte-seu-servico.html">
+<meta name="description" content="Escolha um serviço da Politropo, inclua ou retire itens e solicite um orçamento para a sua fábrica.">
+<meta property="og:title" content="Monte o seu serviço · Politropo Engenharia"><meta property="og:description" content="Escolha um serviço da Politropo, inclua ou retire itens e solicite um orçamento para a sua fábrica."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://politropo-engenharia.github.io/img/compartilhar.jpg"><meta property="og:url" content="https://politropo-engenharia.github.io/monte-seu-servico.html"><link rel="canonical" href="https://politropo-engenharia.github.io/monte-seu-servico.html">
 <link rel="icon" href="img/simbolo.svg">
 <link rel="stylesheet" href="assets/fontes.css">
 <link rel="stylesheet" href="assets/site.css">
@@ -17,7 +17,7 @@
   <nav class="pri" id="nav-pri" aria-label="Principal">
     <a href="biblioteca.html" class="dest">Materiais grátis</a><a href="index.html#produtos" class=" at" aria-current="page">Produtos</a><a href="quem-somos.html" class="">Quem somos</a>
   </nav>
-  <a class="btn" href="monte-seu-servico.html">Peça uma proposta <span aria-hidden="true">→</span></a>
+  <a class="btn" href="monte-seu-servico.html">Solicitar proposta <span aria-hidden="true">→</span></a>
   <button class="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-pri"><i></i><i></i></button>
 </div></header>
 <main id="conteudo" tabindex="-1">
@@ -33,7 +33,8 @@
 .pcs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .pcs label,.its label{cursor:pointer}
 .pcs label{border:1px solid var(--linha);background:#fff;padding:18px 20px;display:block;position:relative}
-.pcs input{position:absolute;opacity:0}.pcs b{display:block;font:500 17px/1.3 Barlow}.pcs span{color:var(--suave);font-size:14.5px}
+.pcs input{position:absolute;opacity:0}.pcs b{display:block;font:500 17px/1.3 Barlow}.pcs span{color:var(--suave);font-size:14.5px}.pcs strong{display:block;margin-top:10px;font:500 18px/1.2 Barlow;color:var(--acao)}
+.res .vl{font:500 24px/1.2 Barlow;margin:0 0 14px}
 .pcs label:has(:checked){border-color:var(--acao);box-shadow:inset 0 0 0 1px var(--acao)}
 .pcs label:has(:focus-visible){outline:2px solid var(--acao);outline-offset:3px}
 .qts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px}
@@ -56,11 +57,11 @@
 </style>
 <section id="montar"><div class="w sel">
   <div>
-    <fieldset class="pcs-f"><legend>1. Escolha por onde começar</legend><p class="dica">Marcamos tudo o que o serviço oferece. Depois você ajusta.</p>
-      <div class="pcs"><label><input type="radio" name="pac" value="on" checked><b>Ponto de Eficiência Online</b><span>100% online</span></label><label><input type="radio" name="pac" value="rx"><b>Raio-X da Fábrica</b><span>Com visita à fábrica</span></label><label><input type="radio" name="pac" value="m1"><b>Módulo 1: Eficiência</b><span>Depois do Raio-X</span></label><label><input type="radio" name="pac" value="m2"><b>Módulo 2: Adequação Mecânica</b><span>Depois do Raio-X</span></label><label><input type="radio" name="pac" value="m3"><b>Módulo 3: Automação, IA e Digitalização</b><span>Depois do Raio-X</span></label><label><input type="radio" name="pac" value="pc"><b>Pacote Completo</b><span>Raio-X e os 3 módulos</span></label><label><input type="radio" name="pac" value="zero"><b>Começar do zero</b><span>Você escolhe item por item</span></label></div></fieldset>
-    <fieldset class="its"><legend>2. Inclua ou retire itens</legend><p class="dica">O que você mudar vira um serviço personalizado.</p>
-      <div class="qts"><div class="qt"><b>Atendimento online</b><small>Em horas de videochamada</small><br><span class="tb">Valor tabelado</span>
-      <div><button type="button" data-q="h" data-d="-1" aria-label="Diminuir: Atendimento online">−</button><output id="q-h" aria-live="polite">0</output><button type="button" data-q="h" data-d="1" aria-label="Aumentar: Atendimento online">+</button></div></div><div class="qt"><b>Visita à fábrica</b><small>Até 100 km, em dias</small><br><span class="tb">Valor tabelado</span>
+    <fieldset class="pcs-f"><legend>1. Escolha por onde começar</legend><p class="dica">Os itens padrão do serviço já vêm marcados. Ajuste conforme a sua necessidade.</p>
+      <div class="pcs"><label><input type="radio" name="pac" value="on" checked><b>Ponto de Eficiência Online</b><span>100% online</span><strong>R$ 1.990</strong></label><label><input type="radio" name="pac" value="rx"><b>Raio-X da Fábrica</b><span>Com visita à fábrica</span><strong>R$ 3.800</strong></label><label><input type="radio" name="pac" value="m1"><b>Módulo 1: Eficiência</b><span>Depois do Raio-X</span><strong>R$ 4.500</strong></label><label><input type="radio" name="pac" value="m2"><b>Módulo 2: Adequação Mecânica</b><span>Depois do Raio-X</span><strong>R$ 5.800</strong></label><label><input type="radio" name="pac" value="m3"><b>Módulo 3: Automação, IA e Digitalização</b><span>Depois do Raio-X</span><strong>R$ 6.500</strong></label><label><input type="radio" name="pac" value="pc"><b>Pacote Completo</b><span>Raio-X e os 3 módulos</span><strong>R$ 16.480</strong></label><label><input type="radio" name="pac" value="zero"><b>Começar do zero</b><span>Você escolhe item por item</span><strong>Sob orçamento</strong></label></div></fieldset>
+    <fieldset class="its"><legend>2. Inclua ou retire itens</legend><p class="dica">Qualquer alteração transforma o pedido em serviço personalizado, com valor sob orçamento.</p>
+      <div class="qts"><div class="qt"><b>Atendimento online</b><small>Em horas de videochamada</small><br><span class="tb">Valor na proposta</span>
+      <div><button type="button" data-q="h" data-d="-1" aria-label="Diminuir: Atendimento online">−</button><output id="q-h" aria-live="polite">0</output><button type="button" data-q="h" data-d="1" aria-label="Aumentar: Atendimento online">+</button></div></div><div class="qt"><b>Visita à fábrica</b><small>Até 100 km, em dias</small><br><span class="tb">Valor na proposta</span>
       <div><button type="button" data-q="v" data-d="-1" aria-label="Diminuir: Visita à fábrica">−</button><output id="q-v" aria-live="polite">0</output><button type="button" data-q="v" data-d="1" aria-label="Aumentar: Visita à fábrica">+</button></div></div></div>
       <h2>Diagnóstico</h2><label><input type="checkbox" value="As 3 maiores perdas, estimadas em reais" data-p="on"><span>As 3 maiores perdas, estimadas em reais</span><em></em></label><label><input type="checkbox" value="Plano de 30 dias para a perda principal" data-p="on"><span>Plano de 30 dias para a perda principal</span><em></em></label><label><input type="checkbox" value="Uma ferramenta adaptada à sua fábrica (OEE, vazamentos ou automação)" data-p="on"><span>Uma ferramenta adaptada à sua fábrica (OEE, vazamentos ou automação)</span><em></em></label><label><input type="checkbox" value="Mapa do processo" data-p="rx pc" data-v><span>Mapa do processo</span><em></em></label><label><input type="checkbox" value="Até 5 perdas levantadas na fábrica e calculadas em reais" data-p="rx pc" data-v><span>Até 5 perdas levantadas na fábrica e calculadas em reais</span><em></em></label><label><input type="checkbox" value="A ordem do que resolver primeiro" data-p="rx pc"><span>A ordem do que resolver primeiro</span><em></em></label>
       <h2>Eficiência</h2><label><input type="checkbox" value="1 melhoria testada em um posto ou linha piloto" data-p="m1 pc" data-v><span>1 melhoria testada em um posto ou linha piloto</span><em></em></label><label><input type="checkbox" value="Até 2 melhorias rápidas" data-p="m1" data-v><span>Até 2 melhorias rápidas</span><em></em></label><label><input type="checkbox" value="Instrução de trabalho com foto" data-p="m1 pc" data-v><span>Instrução de trabalho com foto</span><em></em></label><label><input type="checkbox" value="Planilha ou quadro do indicador" data-p="m1 pc"><span>Planilha ou quadro do indicador</span><em></em></label>
@@ -68,14 +69,14 @@
       <h2>Automação, IA e digitalização</h2><label><input type="checkbox" value="3 oportunidades de automação com retorno calculado" data-p="m3 pc"><span>3 oportunidades de automação com retorno calculado</span><em></em></label><label><input type="checkbox" value="1 protótipo simples funcionando" data-p="m3 pc"><span>1 protótipo simples funcionando</span><em></em></label><label><input type="checkbox" value="Especificação da primeira etapa de automação" data-p="m3"><span>Especificação da primeira etapa de automação</span><em></em></label><label><input type="checkbox" value="Ferramenta de IA definitiva (sob cotação)" data-p=""><span>Ferramenta de IA definitiva (sob cotação)</span><em></em></label>
       <h2>Gestão e estratégia</h2><label><input type="checkbox" value="Relatório em PDF" data-p="on rx m1 m2 m3 pc"><span>Relatório em PDF</span><em></em></label><label><input type="checkbox" value="Plano de ação com responsáveis e prazos" data-p="m1 m2 m3 pc"><span>Plano de ação com responsáveis e prazos</span><em></em></label><label><input type="checkbox" value="Planejamento estratégico com diretrizes e metas" data-p="m1 m2 m3 pc"><span>Planejamento estratégico com diretrizes e metas</span><em></em></label><label><input type="checkbox" value="OKRs (objetivos e resultados-chave) com indicadores" data-p="m1 m2 m3 pc"><span>OKRs (objetivos e resultados-chave) com indicadores</span><em></em></label></fieldset>
   </div>
-  <aside class="res" aria-label="Resumo do pedido"><p class="lbl">Sua solicitação</p><h2 id="r-t"></h2><p class="al" id="r-al" role="status" hidden></p><ul id="r-l"></ul>
-    <a class="btn" href="#contratar">Pedir orçamento <span aria-hidden="true">→</span></a>
+  <aside class="res" aria-label="Resumo do pedido"><p class="lbl">Sua solicitação</p><h2 id="r-t"></h2><p class="vl" id="r-p" aria-live="polite"></p><p class="al" id="r-al" role="status" hidden></p><ul id="r-l"></ul>
+    <a class="btn" href="#contratar">Solicitar <span aria-hidden="true">→</span></a>
     <button type="button" class="volta" id="r-v" hidden>Voltar ao serviço padrão</button>
-    <p class="nt">Isto é uma solicitação, sem cobrança. A Politropo analisa a sua fábrica e confirma por e-mail se aceita o serviço, o valor e a data.</p></aside>
+    <p class="nt">Isto é uma solicitação, sem cobrança. A Politropo analisa o pedido e confirma por e-mail o aceite e a data de início. Em serviços personalizados, informa também o valor.</p></aside>
 </div></section>
 <section class="metodo" id="contratar"><div class="w duo form-luz">
-  <div><p class="lbl">3. Dados da fábrica</p><h2>Conte onde vamos trabalhar.</h2>
-    <p class="lead" style="margin-top:24px">Os itens que você escolheu vão junto com o pedido. A Politropo analisa e responde por e-mail com o aceite, o valor e a data. O pedido não gera cobrança.</p></div>
+  <div><p class="lbl">3. Dados da fábrica</p><h2>Informações para a análise.</h2>
+    <p class="lead" style="margin-top:24px">Os itens que você escolheu vão junto com o pedido. A Politropo analisa e responde por e-mail com o aceite, o valor final e a data. O pedido não gera cobrança.</p></div>
   <form class="vis" id="fv">
     <input type="hidden" name="produto" value="Serviço montado no site">
     <label class="f">Nome<input name="nome" required autocomplete="name"></label>
@@ -92,7 +93,7 @@
   </form>
 </div></section>
 <script>
-(()=>{const PAC={"on":{"n":"Ponto de Eficiência Online","h":3,"v":0},"rx":{"n":"Raio-X da Fábrica","h":5,"v":1},"m1":{"n":"Módulo 1: Eficiência","h":5,"v":1},"m2":{"n":"Módulo 2: Adequação Mecânica","h":4,"v":1},"m3":{"n":"Módulo 3: Automação, IA e Digitalização","h":5,"v":1},"pc":{"n":"Pacote Completo","h":7,"v":2},"zero":{"n":"Começar do zero","h":0,"v":0}},$=i=>document.getElementById(i),its=[...document.querySelectorAll('.its input')],q={h:0,v:0},max={h:40,v:10};
+(()=>{const PAC={"on":{"n":"Ponto de Eficiência Online","h":3,"v":0,"p":"R$ 1.990"},"rx":{"n":"Raio-X da Fábrica","h":5,"v":1,"p":"R$ 3.800"},"m1":{"n":"Módulo 1: Eficiência","h":5,"v":1,"p":"R$ 4.500"},"m2":{"n":"Módulo 2: Adequação Mecânica","h":4,"v":1,"p":"R$ 5.800"},"m3":{"n":"Módulo 3: Automação, IA e Digitalização","h":5,"v":1,"p":"R$ 6.500"},"pc":{"n":"Pacote Completo","h":7,"v":2,"p":"R$ 16.480"},"zero":{"n":"Começar do zero","h":0,"v":0,"p":"Sob orçamento"}},$=i=>document.getElementById(i),its=[...document.querySelectorAll('.its input')],q={h:0,v:0},max={h:40,v:10};
 const pac=()=>document.querySelector('[name=pac]:checked').value,padrao=(c,p)=>c.dataset.p.split(' ').includes(p),un={h:n=>n+' h',v:n=>n+(n===1?' dia':' dias')};
 const lin=(t,c)=>{const l=document.createElement('li');l.textContent=t;if(c)l.className=c;return l};
 const dif=()=>{const p=pac();return{mais:its.filter(c=>c.checked&&!padrao(c,p)),menos:its.filter(c=>!c.checked&&padrao(c,p)),qt:q.h!==PAC[p].h||q.v!==PAC[p].v}};
@@ -100,6 +101,7 @@ function mostrar(){const p=pac(),d=dif(),mudou=p==='zero'||d.mais.length||d.meno
   $('q-h').textContent=un.h(q.h);$('q-v').textContent=un.v(q.v);
   its.forEach(c=>c.parentNode.querySelector('em').textContent=p!=='zero'&&d.mais.includes(c)?'Incluído':d.menos.includes(c)?'Retirado':'');
   $('r-t').textContent=p==='zero'?'Serviço personalizado':PAC[p].n+(mudou?', personalizado':'');
+  $('r-p').textContent=mudou?'Sob orçamento':PAC[p].p;
   const at=[q.h&&un.h(q.h)+' de atendimento online',q.v&&un.v(q.v)+' de visita à fábrica'].filter(Boolean);
   $('r-l').replaceChildren(...at.map(t=>lin(t)),...its.filter(c=>c.checked).map(c=>lin(c.value)),...d.menos.map(c=>lin(c.value,'fora')));
   const al=!its.some(c=>c.checked)&&!at.length?'Escolha ao menos um item.':!q.v&&its.some(c=>c.checked&&'v' in c.dataset)?'Um dos itens escolhidos precisa de visita à fábrica.':/^m/.test(p)?'Os módulos vêm depois do Raio-X. Se ainda não fez, conte isso no pedido.':'';
@@ -109,7 +111,7 @@ document.querySelectorAll('[name=pac]').forEach(r=>r.onchange=aplicar);its.forEa
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const k=b.dataset.q;q[k]=Math.min(max[k],Math.max(0,q[k]+ +b.dataset.d));mostrar()});
 window.pedidoMontado=()=>{const d=dif(),li=l=>l.length?l.map(c=>'- '+c.value).join('\n'):'- nenhum';
   if(!its.some(c=>c.checked)&&!q.h&&!q.v)return null;
-  return $('r-t').textContent+'\n\nAtendimento online: '+un.h(q.h)+'\nVisita até 100 km: '+un.v(q.v)+'\n\nItens:\n'+li(its.filter(c=>c.checked))+(pac()==='zero'?'':'\n\nIncluídos além do padrão:\n'+li(d.mais)+'\n\nRetirados do padrão:\n'+li(d.menos))};
+  return $('r-t').textContent+'\nValor: '+$('r-p').textContent+'\n\nAtendimento online: '+un.h(q.h)+'\nVisita até 100 km: '+un.v(q.v)+'\n\nItens:\n'+li(its.filter(c=>c.checked))+(pac()==='zero'?'':'\n\nIncluídos além do padrão:\n'+li(d.mais)+'\n\nRetirados do padrão:\n'+li(d.menos))};
 const ini=new URLSearchParams(location.search).get('s');if(PAC[ini])document.querySelector('[name=pac][value='+ini+']').checked=true;aplicar()})();
 </script>
 </main>
