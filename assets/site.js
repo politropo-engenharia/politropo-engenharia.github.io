@@ -5,7 +5,7 @@ const gd=document.getElementById('gate');if(gd){let alvo=null,liberado=false;try
   gd.querySelector('.g-x').onclick=()=>gd.close();
   document.getElementById('fg').onsubmit=e=>{e.preventDefault();const f=e.target;
     fetch('https://script.google.com/macros/s/AKfycbzhw7DmI8kHhMn4cve4cWHjmVIGqsJhQ3tH0J5HZYGEyQZoZ99OP0sGGVrNi-Rb6MEDDw/exec',{method:'POST',keepalive:true,body:JSON.stringify({assunto:'Download de material: '+alvo.dataset.mat,email:f.email.value,mensagem:'telefone: '+f.telefone.value+'\nmaterial: '+alvo.dataset.mat+'\npagina: '+location.pathname})}).catch(()=>{});
-    liberado=true;try{localStorage.setItem('pt-lead',f.email.value)}catch(e){}gd.close();alvo.click()}}
+    liberado=true;try{localStorage.setItem('pt-lead','1')}catch(e){}gd.close();alvo.click()}}
 const hd=document.getElementById('topo');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>10),{passive:true});
 const mb=document.querySelector('.menu'),menu=ab=>{document.body.classList.toggle('ab',ab);mb.setAttribute('aria-expanded',ab);mb.setAttribute('aria-label',ab?'Fechar menu':'Abrir menu')};mb.onclick=()=>menu(!document.body.classList.contains('ab'));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('ab')){menu(false);mb.focus()}});
