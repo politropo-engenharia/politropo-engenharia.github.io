@@ -37,9 +37,12 @@ function soma(){const l=[...feito].sort((a,b)=>conta(b)-conta(a)),t=l.reduce((a,
   $('.rx-n').textContent=l.length?'Soma de '+l.length+' de 5 perdas':'Mova os controles para começar a soma';$('.rx-t').firstChild.data=R(t);
   $('.rx-a').textContent=t?R(t*12)+' por ano'+(g[2]?', ou '+N(Math.round(t/g[2]*1000)/10)+'% do faturamento':''):'';
   $('.rx-d').innerHTML=l.length>1&&t?l.map(i=>{const p=Math.round(conta(i)/t*100);return'<li><span>'+P[i].n+'</span><span><u style="width:'+p+'%"></u></span><em>'+p+'%</em></li>'}).join(''):'';
-  $('.rx-e').hidden=!t;$('.rx-e output').textContent=q+'%';$('.rx-e p').textContent=q?R(t*q/100)+' por mês a menos de perda, nesta simulação.':'Mova para testar. A porcentagem é você quem escolhe.';
+  $('.rx-e').hidden=$('.rx-sh').hidden=!t;$('.rx-e output').textContent=q+'%';$('.rx-e p').textContent=q?R(t*q/100)+' por mês a menos de perda, nesta simulação.':'Mova para testar. A porcentagem é você quem escolhe.';
   try{t?sessionStorage.setItem('pt-conta','Conta feita no site (simulação com os meus números):\n'+l.map(i=>'- '+P[i].n+': '+R(conta(i))+' por mês ('+P[i].t.map((c,k)=>k<P[i].c.length||P[i].v[k]!==c[1]?c[0]+': '+N(P[i].v[k]):'').filter(Boolean).join('; ')+')').join('\n')+'\nProdução: '+$('.rx-gs').textContent+(g[2]?'; faturamento por mês: '+R(g[2]):'')+'\nSoma: '+R(t)+' por mês'):sessionStorage.removeItem('pt-conta')}catch(e){}}
 function abre(i){at=i;const p=P[i],f=$('.rx-f');f.innerHTML='<h3>'+p.n+'</h3><p>'+p.d+'</p>'+p.c.map((c,k)=>linha(c,'rx-'+k)).join('')+'<details class="rx-m"'+(mais?' open':'')+'><summary>Mais variáveis ('+p.m.length+')</summary>'+p.m.map((c,k)=>linha(c,'rx-'+(k+p.c.length))).join('')+'</details><div class="rx-r"><span>Esta perda, por mês</span><b></b></div>';
   f.querySelector('details').ontoggle=e=>mais=e.target.open;liga(f,p.t,p.v,()=>{feito.add(i);soma()});soma()}
 $('.rx-g0').insertAdjacentHTML('beforeend',G.map((c,k)=>linha(c,'rx-g'+k)).join(''));liga($('.rx-g0'),G,g,()=>soma());se.oninput=soma;
+const cp=$('.rx-sh');cp.onclick=async()=>{const l=[...feito],t=l.reduce((a,i)=>a+conta(i),0),x='Simulação das perdas da minha fábrica: '+R(t)+' por mês.\n'+l.map(i=>'- '+P[i].n+': '+R(conta(i))).join('\n')+'\nFaça a sua: https://politropo.com.br/links.html#simulador';
+  let ok='Resultado copiado';try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({text:x});ok='Compartilhar o resultado'}else await navigator.clipboard.writeText(x);window.medida?.('Compartilhou a simulação')}catch(e){ok=e.name==='AbortError'?'Compartilhar o resultado':'Não foi possível copiar'}
+  cp.textContent=ok;setTimeout(()=>cp.textContent='Compartilhar o resultado',2500)};
 abre(1);return{P,abre,feito,atual:()=>at}}

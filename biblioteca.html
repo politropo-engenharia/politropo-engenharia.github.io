@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0E2433">
 <link rel="icon" href="img/simbolo.svg">
 <link rel="stylesheet" href="assets/fontes.css?v=913356f5">
-<link rel="stylesheet" href="assets/site.css?v=c7df51d0">
+<link rel="stylesheet" href="assets/site.css?v=0525c461">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -28,51 +28,53 @@
   <nav class="crumbs" aria-label="Caminho"><a href="index.html">Início</a><span>/</span>Biblioteca</nav>
   <p class="lbl">Materiais grátis</p><h1>Materiais técnicos gratuitos.</h1><p class="lead">Checklists, planilha e tabelas de mecânica para a rotina de produção e manutenção.</p>
 </div></section>
-<section><div class="w">
+<section data-sec><div class="w">
+  <form id="fb" role="search"><label class="so" for="fb-q">Buscar material</label><input id="fb-q" type="search" placeholder="Buscar: rolamento, torque, OEE…" autocomplete="off">
+    <div role="group" aria-label="Filtrar por assunto"><button type="button" value="" aria-pressed="true">Todos</button><button type="button" value="gestao" aria-pressed="false">Gestão e segurança</button><button type="button" value="eixo" aria-pressed="false">Eixos e cubos</button><button type="button" value="rol" aria-pressed="false">Rolamentos</button><button type="button" value="trans" aria-pressed="false">Transmissão</button><button type="button" value="mont" aria-pressed="false">Montagem e solda</button></div><p id="fb-n" role="status"></p></form>
   <div class="cab rv"><div><p class="lbl">Materiais</p><h2>Checklists e planilha.</h2></div></div>
   <div class="mats">
-    <a class="mat rv" href="materiais/checklist-automacao.pdf" download data-mat="Prontidão para automação"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="4" width="28" height="36"/><path d="M14 14h16M14 21h16M14 28h10"/></svg>
+    <a class="mat rv" data-g="gestao" href="materiais/checklist-automacao.pdf" download data-mat="Prontidão para automação"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="4" width="28" height="36"/><path d="M14 14h16M14 21h16M14 28h10"/></svg>
       <span class="tp">Checklist · PDF</span><h3>Prontidão para automação</h3><p>Descubra se a fábrica está pronta para um robô e quais postos aceitam melhor um cobot.</p><span class="lk">Baixar grátis →</span></a>
-    <a class="mat rv" href="materiais/planilha-oee.xlsx" download data-mat="Planilha de OEE"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="6" width="36" height="32"/><path d="M4 16h36M16 6v32M28 6v32"/></svg>
+    <a class="mat rv" data-g="gestao" href="materiais/planilha-oee.xlsx" download data-mat="Planilha de OEE"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="6" width="36" height="32"/><path d="M4 16h36M16 6v32M28 6v32"/></svg>
       <span class="tp">Planilha · XLSX</span><h3>Planilha de OEE</h3><p>Registre turnos e paradas e veja disponibilidade, desempenho e qualidade calculados.</p><span class="lk">Baixar grátis →</span></a>
-    <a class="mat rv" href="materiais/checklist-nr12.pdf" download data-mat="Checklist NR-12 de máquinas"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="4" width="28" height="36"/><path d="M14 14h16M14 21h16M14 28h10"/></svg>
+    <a class="mat rv" data-g="gestao" href="materiais/checklist-nr12.pdf" download data-mat="Checklist NR-12 de máquinas"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="4" width="28" height="36"/><path d="M14 14h16M14 21h16M14 28h10"/></svg>
       <span class="tp">Checklist · PDF</span><h3>Checklist NR-12 de máquinas</h3><p>Proteções, comandos, parada de emergência e bloqueio, máquina por máquina.</p><span class="lk">Baixar grátis →</span></a>
-    <a class="mat rv" href="materiais/checklist-vazamentos-ar.pdf" download data-mat="Caça a vazamentos de ar comprimido"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="4" width="28" height="36"/><path d="M14 14h16M14 21h16M14 28h10"/></svg>
+    <a class="mat rv" data-g="gestao" href="materiais/checklist-vazamentos-ar.pdf" download data-mat="Caça a vazamentos de ar comprimido"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="4" width="28" height="36"/><path d="M14 14h16M14 21h16M14 28h10"/></svg>
       <span class="tp">Checklist · PDF</span><h3>Caça a vazamentos de ar comprimido</h3><p>Roteiro para achar os vazamentos com a fábrica parada e marcar cada um.</p><span class="lk">Baixar grátis →</span></a>
   </div>
   <p class="nota-c">Grátis: informe e-mail e telefone uma vez e baixe todos.</p>
 </div></section>
-<section id="tabelas"><div class="w">
+<section id="tabelas" data-sec><div class="w">
   <div class="cab rv"><div><p class="lbl">Tabelas dos vídeos</p><h2>Tabelas técnicas apresentadas nos nossos vídeos.</h2></div></div>
   <div class="tabs-dl">
-    <div class="tdl rv"><a href="img/tabelas/aperto-de-cubo.png" download data-mat="Aperto de cubo no eixo"><img src="img/tabelas/aperto-de-cubo.png" alt="Tabela: Aperto de cubo no eixo" loading="lazy" width="1080" height="1350"></a>
+    <div class="tdl rv" data-g="eixo"><a href="img/tabelas/aperto-de-cubo.png" download data-mat="Aperto de cubo no eixo"><img src="img/tabelas/aperto-de-cubo.webp" alt="Tabela: Aperto de cubo no eixo" loading="lazy" width="1080" height="1350"></a>
       <span class="tp">Chaveta · palavra AJUSTE</span><h3>Aperto de cubo no eixo</h3><p>Interferência, pressão, torque transmitido e temperatura de montagem do Ø20 ao Ø120.</p>
       <a class="lk" href="img/tabelas/aperto-de-cubo.png" download data-mat="Aperto de cubo no eixo">Baixar grátis (PNG) →</a></div>
-    <div class="tdl rv"><a href="img/tabelas/desmontar-cubo.png" download data-mat="Força e temperatura para sacar o cubo"><img src="img/tabelas/desmontar-cubo.png" alt="Tabela: Força e temperatura para sacar o cubo" loading="lazy" width="1080" height="1350"></a>
+    <div class="tdl rv" data-g="eixo"><a href="img/tabelas/desmontar-cubo.png" download data-mat="Força e temperatura para sacar o cubo"><img src="img/tabelas/desmontar-cubo.webp" alt="Tabela: Força e temperatura para sacar o cubo" loading="lazy" width="1080" height="1350"></a>
       <span class="tp">Desmontagem · palavra DESMONTA</span><h3>Força e temperatura para sacar o cubo</h3><p>Quanta força o saca-polia precisa e quanto aquecer o cubo, por diâmetro.</p>
       <a class="lk" href="img/tabelas/desmontar-cubo.png" download data-mat="Força e temperatura para sacar o cubo">Baixar grátis (PNG) →</a></div>
-    <div class="tdl rv"><a href="img/tabelas/oleo-engrenagens.png" download data-mat="O óleo separa os dentes?"><img src="img/tabelas/oleo-engrenagens.png" alt="Tabela: O óleo separa os dentes?" loading="lazy" width="1080" height="1350"></a>
+    <div class="tdl rv" data-g="trans"><a href="img/tabelas/oleo-engrenagens.png" download data-mat="O óleo separa os dentes?"><img src="img/tabelas/oleo-engrenagens.webp" alt="Tabela: O óleo separa os dentes?" loading="lazy" width="1080" height="1350"></a>
       <span class="tp">Engrenagens · palavra ÓLEO</span><h3>O óleo separa os dentes?</h3><p>Espessura do filme (λ) por viscosidade ISO VG e velocidade.</p>
       <a class="lk" href="img/tabelas/oleo-engrenagens.png" download data-mat="O óleo separa os dentes?">Baixar grátis (PNG) →</a></div>
-    <div class="tdl rv"><a href="img/tabelas/vida-rolamentos.png" download data-mat="Vida dos rolamentos mais usados"><img src="img/tabelas/vida-rolamentos.png" alt="Tabela: Vida dos rolamentos mais usados" loading="lazy" width="1080" height="1350"></a>
+    <div class="tdl rv" data-g="rol"><a href="img/tabelas/vida-rolamentos.png" download data-mat="Vida dos rolamentos mais usados"><img src="img/tabelas/vida-rolamentos.webp" alt="Tabela: Vida dos rolamentos mais usados" loading="lazy" width="1080" height="1350"></a>
       <span class="tp">Rolamento · palavra ROLAMENTO</span><h3>Vida dos rolamentos mais usados</h3><p>Vida L10 em horas a 1.750 rpm, do 6205 ao 6310, com cargas de 2, 4 e 8 kN.</p>
       <a class="lk" href="img/tabelas/vida-rolamentos.png" download data-mat="Vida dos rolamentos mais usados">Baixar grátis (PNG) →</a></div>
-    <div class="tdl rv"><a href="img/tabelas/rolamento-em-camadas.png" download data-mat="Rolamento em camadas"><img src="img/tabelas/rolamento-em-camadas.png" alt="Tabela: Rolamento em camadas" loading="lazy" width="1080" height="1350"></a>
+    <div class="tdl rv" data-g="rol"><a href="img/tabelas/rolamento-em-camadas.png" download data-mat="Rolamento em camadas"><img src="img/tabelas/rolamento-em-camadas.webp" alt="Tabela: Rolamento em camadas" loading="lazy" width="1080" height="1350"></a>
       <span class="tp">Rolamento · palavra CAMADAS</span><h3>Rolamento em camadas</h3><p>O 6308-2RS por dentro: material de cada parte, quanto dura por carga e como montar.</p>
       <a class="lk" href="img/tabelas/rolamento-em-camadas.png" download data-mat="Rolamento em camadas">Baixar grátis (PNG) →</a></div>
-    <div class="tdl rv"><a href="img/tabelas/pe-manco-calco.png" download data-mat="Pé manco: teste e calço"><img src="img/tabelas/pe-manco-calco.png" alt="Tabela: Pé manco: teste e calço" loading="lazy" width="1080" height="1350"></a>
+    <div class="tdl rv" data-g="mont"><a href="img/tabelas/pe-manco-calco.png" download data-mat="Pé manco: teste e calço"><img src="img/tabelas/pe-manco-calco.webp" alt="Tabela: Pé manco: teste e calço" loading="lazy" width="1080" height="1350"></a>
       <span class="tp">Alinhamento · palavra CALÇO</span><h3>Pé manco: teste e calço</h3><p>Como medir a folga de cada pé e quanto calço colocar antes de alinhar.</p>
       <a class="lk" href="img/tabelas/pe-manco-calco.png" download data-mat="Pé manco: teste e calço">Baixar grátis (PNG) →</a></div>
-    <div class="tdl rv"><a href="img/tabelas/cantos-eixo.png" download data-mat="Os cantos que mais quebram eixo"><img src="img/tabelas/cantos-eixo.png" alt="Tabela: Os cantos que mais quebram eixo" loading="lazy" width="1080" height="1350"></a>
+    <div class="tdl rv" data-g="eixo"><a href="img/tabelas/cantos-eixo.png" download data-mat="Os cantos que mais quebram eixo"><img src="img/tabelas/cantos-eixo.webp" alt="Tabela: Os cantos que mais quebram eixo" loading="lazy" width="1080" height="1350"></a>
       <span class="tp">Eixo · palavra EIXO</span><h3>Os cantos que mais quebram eixo</h3><p>Fator de concentração de tensão (Kt) em degrau, rasgo de chaveta e ranhura de anel.</p>
       <a class="lk" href="img/tabelas/cantos-eixo.png" download data-mat="Os cantos que mais quebram eixo">Baixar grátis (PNG) →</a></div>
-    <div class="tdl rv"><a href="img/tabelas/torque-parafusos.png" download data-mat="Torque e pré-carga dos parafusos"><img src="img/tabelas/torque-parafusos.png" alt="Tabela: Torque e pré-carga dos parafusos" loading="lazy" width="1080" height="1350"></a>
+    <div class="tdl rv" data-g="mont"><a href="img/tabelas/torque-parafusos.png" download data-mat="Torque e pré-carga dos parafusos"><img src="img/tabelas/torque-parafusos.webp" alt="Tabela: Torque e pré-carga dos parafusos" loading="lazy" width="1080" height="1350"></a>
       <span class="tp">Parafuso · palavra PARAFUSO</span><h3>Torque e pré-carga dos parafusos</h3><p>Do M8 ao M24, classes 8.8 e 10.9, pela VDI 2230, e como conferir o aperto.</p>
       <a class="lk" href="img/tabelas/torque-parafusos.png" download data-mat="Torque e pré-carga dos parafusos">Baixar grátis (PNG) →</a></div>
-    <div class="tdl rv"><a href="img/tabelas/solda-vibracao.png" download data-mat="Quanto a solda aguenta vibrando"><img src="img/tabelas/solda-vibracao.png" alt="Tabela: Quanto a solda aguenta vibrando" loading="lazy" width="1080" height="1350"></a>
+    <div class="tdl rv" data-g="mont"><a href="img/tabelas/solda-vibracao.png" download data-mat="Quanto a solda aguenta vibrando"><img src="img/tabelas/solda-vibracao.webp" alt="Tabela: Quanto a solda aguenta vibrando" loading="lazy" width="1080" height="1350"></a>
       <span class="tp">Solda · palavra SOLDA</span><h3>Quanto a solda aguenta vibrando</h3><p>Vida até trincar de 12 detalhes de solda (IIW), por nível de tensão.</p>
       <a class="lk" href="img/tabelas/solda-vibracao.png" download data-mat="Quanto a solda aguenta vibrando">Baixar grátis (PNG) →</a></div>
-    <div class="tdl rv"><a href="img/tabelas/guia-transmissao.png" download data-mat="Qual transmissão vai na sua máquina"><img src="img/tabelas/guia-transmissao.png" alt="Tabela: Qual transmissão vai na sua máquina" loading="lazy" width="1080" height="1350"></a>
+    <div class="tdl rv" data-g="trans"><a href="img/tabelas/guia-transmissao.png" download data-mat="Qual transmissão vai na sua máquina"><img src="img/tabelas/guia-transmissao.webp" alt="Tabela: Qual transmissão vai na sua máquina" loading="lazy" width="1080" height="1350"></a>
       <span class="tp">Transmissão · palavra TRANSMISSÃO</span><h3>Qual transmissão vai na sua máquina</h3><p>Correia, corrente, engrenagem ou redutor: as 3 perguntas e o quadro de escolha.</p>
       <a class="lk" href="img/tabelas/guia-transmissao.png" download data-mat="Qual transmissão vai na sua máquina">Baixar grátis (PNG) →</a></div>
   </div>
@@ -100,7 +102,8 @@
   <form class="ia-e"><textarea name="q" rows="1" maxlength="1500" required aria-label="Escreva a sua pergunta" placeholder="Escreva a sua pergunta" enterkeyhint="send"></textarea><button type="submit">Enviar</button></form>
   <div class="ia-r"><button type="button" class="ia-g">Pedir a opinião de um engenheiro</button>Para maiores de 18 anos. A IA pode errar. As mensagens são processadas pelo Google e podem ser lidas por revisores dele: não escreva dados pessoais ou confidenciais. <a href="privacidade.html">Privacidade</a></div>
 </dialog>
-<script src="assets/site.js?v=7e697cfd"></script>
-<script src="assets/assistente.js?v=61772fdd"></script>
+<script src="assets/medir.js?v=750cac28"></script>
+<script src="assets/site.js?v=35f989cb"></script>
+<script src="assets/assistente.js?v=e8db38c9"></script>
 </body>
 </html>

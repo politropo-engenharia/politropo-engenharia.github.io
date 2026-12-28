@@ -35,7 +35,7 @@ async function manda(t){t=t.trim();if(!t||bt.disabled)return;d.querySelector('.i
   let r=await pede();if(!r.ok&&r.motivo==='erro')r=await pede(); // a IA gratuita às vezes recusa por excesso: tenta mais uma vez
   esp.remove();bt.disabled=false;
   if(!r.ok||!r.resposta){q.value=t;msg(r.motivo==='limite'?'O assistente atingiu o limite de uso por agora. Um engenheiro pode responder à sua pergunta.':'Não consegui responder agora. Tente enviar de novo ou peça a opinião de um engenheiro.');proposta({acao:'engenheiro'});return}
-  est.c.push(t,r.resposta.slice(0,4000));est.r={servicos:r.servicos?.length?r.servicos:est.r?.servicos,resumo:r.resumo||est.r?.resumo};guarda();
+  window.medida?.('Perguntou ao engenheiro virtual');est.c.push(t,r.resposta.slice(0,4000));est.r={servicos:r.servicos?.length?r.servicos:est.r?.servicos,resumo:r.resumo||est.r?.resumo};guarda();
   const m=msg(r.resposta);proposta(r);log.scrollTop=m.offsetTop-log.offsetTop-12;if(matchMedia('(min-width:861px)').matches)q.focus()}
 function abre(){if(!log.children.length){msg(OLA);est.c.forEach((x,i)=>msg(x,i%2?'':'eu'));if(!est.c.length)sugere()}
   matchMedia('(max-width:860px)').matches?d.showModal():d.show();if(est.c.length||matchMedia('(min-width:861px)').matches)q.focus();else $('h2').focus(); // no celular o teclado cobriria as opções
