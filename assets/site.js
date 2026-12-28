@@ -27,6 +27,11 @@ const fv=document.getElementById('fv');if(fv)fv.onsubmit=async e=>{e.preventDefa
   const ped=window.pedidoMontado?window.pedidoMontado():'';if(ped===null){document.getElementById('av').textContent='Escolha ao menos um item antes de enviar.';return}
   const d=new FormData(fv),t=(ped?ped+'\n\nDados da fábrica:\n':'')+[...d].filter(([,v])=>v).map(([k,v])=>k+': '+v).join('\n');
   if(await enviar('Proposta: '+d.get('produto')+' - '+d.get('empresa'),t,d.get('email'),fv.querySelector('[type=submit]'),x=>{document.getElementById('av').textContent=x}))fv.reset()};
+// módulo já escolhido no formulário e barra de pedido no celular: aparece depois do topo e some no formulário
+document.querySelectorAll('a[data-mod]').forEach(a=>a.addEventListener('click',()=>{fv.elements.produto.value=a.dataset.mod}));
+const bm=document.querySelector('.bar-m');if(bm){let topo=true,fim=false;const at=()=>bm.classList.toggle('v',!topo&&!fim);
+  new IntersectionObserver(([e])=>{topo=e.isIntersecting;at()}).observe(document.querySelector('.ph'));
+  new IntersectionObserver(([e])=>{fim=e.isIntersecting||e.boundingClientRect.top<0;at()}).observe(document.getElementById('contratar'))}
 // cookies: nada de medição antes do "Aceitar"; quem rejeita depois de aceitar tem os cookies do Google apagados
 const ck=document.querySelector('.ck'),MED='';let v=null;try{v=localStorage.getItem('ck')}catch(e){}
 const medir=()=>{if(!MED||window.medindo)return;window.medindo=1;const s=document.createElement('script');s.async=true;
@@ -35,6 +40,6 @@ const medir=()=>{if(!MED||window.medindo)return;window.medindo=1;const s=documen
   document.head.append(s)};
 const limpar=()=>{const h=location.hostname,ds=['',h,'.'+h,'.'+h.split('.').slice(h.startsWith('www.')?1:0).join('.')];
   document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>n.startsWith('_ga')).forEach(n=>ds.forEach(d=>{document.cookie=n+'=;max-age=0;path=/'+(d?';domain='+d:'')}))};
-if(v==='a')medir();if(!v)ck.classList.add('v');
-ck.querySelectorAll('button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('ck',b.dataset.c)}catch(e){}ck.classList.remove('v');if(b.dataset.c==='a')medir();else{limpar();if(window.medindo)location.reload()}});
+if(MED&&v==='a')medir();if(MED&&!v)ck.classList.add('v'); // sem medição não há cookie nenhum, então não há o que perguntar
+if(ck)ck.querySelectorAll('button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('ck',b.dataset.c)}catch(e){}ck.classList.remove('v');if(b.dataset.c==='a')medir();else{limpar();if(window.medindo)location.reload()}});
 document.querySelectorAll('.ck-pref').forEach(b=>b.onclick=()=>{ck.classList.add('v');ck.querySelector('button').focus()});
