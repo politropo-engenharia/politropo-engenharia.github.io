@@ -1,4 +1,7 @@
 // Assistente de IA: a conversa fica só nesta aba (sessionStorage) e vai ao serviço quando a pessoa envia
+(()=>{const b=document.querySelector('.ia-ab'),i=b.querySelector('img'),p=i.getAttribute('src'),m='img/engenheiro-ola.webp',a=new Image,h=new Date().getHours();
+b.querySelector('.ia-b').textContent=(h<5||h>17?'Boa noite!':h<12?'Bom dia!':'Boa tarde!')+' Posso ajudar a sua fábrica?';
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){b.addEventListener('pointerenter',async()=>{a.src=m;try{await a.decode()}catch(e){return}if(b.matches(':hover'))i.src=m});b.addEventListener('pointerleave',()=>{i.src=p})}})();
 (()=>{const URL_IA='https://script.google.com/macros/s/AKfycbwKE6Lw1DJo-osSdL1k7wqRBT_gWlwGnPTmncS11tnSAiQF7Jl8yyP4pSDJEFI7GaE0/exec',SERV={"on":["Ponto de Eficiência Online","ponto-de-eficiencia-online.html"],"rx":["Raio-X da Fábrica","raio-x-da-fabrica.html"],"m1":["Módulo 1: Eficiência","modulos.html#eficiencia"],"m2":["Módulo 2: Adequação Mecânica","modulos.html#adequacao-mecanica"],"m3":["Módulo 3: Automação, IA e Digitalização","modulos.html#automacao"],"pc":["Pacote Completo","pacote-completo.html"]},d=document.getElementById('ia'),$=s=>d.querySelector(s),log=$('.ia-m'),fm=$('.ia-e'),q=fm.elements.q,bt=fm.querySelector('button');
 const OLA='Olá! Sou o engenheiro virtual da Politropo, uma inteligência artificial. Como posso ajudar?',
   SUG=['Minha máquina para com frequência','Tenho muito refugo e retrabalho','Quero automatizar, mas não sei por onde começar','O que é OEE e como calculo?'];
@@ -36,7 +39,7 @@ async function manda(t){t=t.trim();if(!t||bt.disabled)return;d.querySelector('.i
 function abre(){if(!log.children.length){msg(OLA);est.c.forEach((x,i)=>msg(x,i%2?'':'eu'));if(!est.c.length)sugere()}
   matchMedia('(max-width:860px)').matches?d.showModal():d.show();if(est.c.length||matchMedia('(min-width:861px)').matches)q.focus();else $('h2').focus(); // no celular o teclado cobriria as opções
   log.scrollTop=est.c.length?log.scrollHeight:0}
-const ab=document.querySelector('.ia-ab');ab.onclick=abre;addEventListener('scroll',()=>ab.classList.add('s'),{once:true,passive:true});$('.ia-x').onclick=()=>d.close();d.addEventListener('close',()=>ab.focus());
+const ab=document.querySelector('.ia-ab');ab.onclick=abre;$('.ia-x').onclick=()=>d.close();d.addEventListener('close',()=>ab.focus());
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open)d.close()});$('.ia-g').onclick=()=>contato('Opinião de um engenheiro');
 fm.onsubmit=e=>{e.preventDefault();manda(q.value)};q.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();manda(q.value)}};
 if(location.hash==='#assistente')abre();document.querySelectorAll('a[href$="#assistente"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();abre()}))})();

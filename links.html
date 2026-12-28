@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-KCeCcEon9nQj7xXuHr7dBuNfQ8EKdDjUnik7Kxl26ys='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-zAoLeEjWYc3dXTa5eaMGVbdfmnV9EdrhJtqChMCEFMA=' 'sha256-KCeCcEon9nQj7xXuHr7dBuNfQ8EKdDjUnik7Kxl26ys='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <title>Politropo Engenharia · Links</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Descubra onde a sua fábrica perde dinheiro. Raio-X da Fábrica, versão online e materiais grátis da Politropo Engenharia.">
@@ -60,9 +60,12 @@ h2{font:600 24px/1.1 "Barlow Semi Condensed",Barlow,Arial,sans-serif}
 .outros{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:4px 14px 10px}
 .outros a{min-height:54px;display:inline-flex;align-items:center;justify-content:center;padding:8px 22px;border:1px solid #6B7C87;font-weight:500;font-size:16px;flex:0 1 340px}.outros a:hover{border-color:#fff}
 footer{text-align:center;color:var(--suave);font-size:14px;padding:10px 20px 140px}
-.ia-ab{position:fixed;right:20px;bottom:20px;z-index:45;display:inline-flex;align-items:center;min-height:48px;padding:0 18px 0 90px;background:#0E2433;color:#fff;border:1px solid #4CC3DC;font:500 16px/1 Barlow;cursor:pointer;box-shadow:0 8px 28px rgba(14,36,51,.28);transition:bottom .25s,background .2s}.ia-ab:hover{background:#1F4A6B}
-.ia-ab img{position:absolute;left:2px;bottom:0;width:82px;height:82px;pointer-events:none}
-@media (max-width:860px){.ia-ab{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:0 14px 0 74px;font-size:15px}.ia-ab img{left:0;width:70px;height:70px}}
+.ia-ab{position:fixed;right:16px;bottom:16px;z-index:45;display:inline-flex;align-items:center;min-height:44px;padding:0 14px 0 68px;background:#0E2433;color:#fff;border:1px solid #4CC3DC;font:500 15px/1 Barlow;cursor:pointer;box-shadow:0 6px 20px rgba(14,36,51,.28);transition:bottom .25s,background .2s}.ia-ab:hover{background:#1F4A6B}
+.ia-ab img{position:absolute;left:2px;bottom:0;width:62px;height:62px;pointer-events:none;transform-origin:50% 100%;transition:transform .25s}
+.ia-b{position:absolute;right:-1px;bottom:84px;width:max-content;padding:9px 12px;background:#fff;color:#0E2433;border:1px solid #CDD6DD;font:500 14px/1.35 Barlow;text-align:left;box-shadow:0 6px 20px rgba(14,36,51,.18);pointer-events:none;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}
+@media (hover:hover){.ia-ab:hover img{transform:scale(1.25)}.ia-ab:hover .ia-b{opacity:1;visibility:visible;transform:none}}.ia-ab:focus-visible .ia-b{opacity:1;visibility:visible;transform:none}
+@media (max-width:860px){.ia-ab{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:0 12px 0 58px;font-size:14px}.ia-ab img{left:0;width:56px;height:56px}}
+@media (prefers-reduced-motion:reduce){.ia-ab,.ia-ab img,.ia-b{transition:none}}
 @media print{.ia-ab{display:none}}
 @media(max-width:520px){.vermais{justify-self:start;text-align:left;max-width:9.2em}}
 /* simulador de perdas */
@@ -158,7 +161,10 @@ footer{text-align:center;color:var(--suave);font-size:14px;padding:10px 20px 140
 </main>
 <nav class="outros" aria-label="Outros links"><a href="https://politropo.com.br/">Conheça o site da Politropo</a><a href="mailto:politropoengineering@gmail.com">politropoengineering@gmail.com</a></nav>
 <footer>Engenharia para pequena e média indústria. Cenas em 3D de uma célula de exemplo.</footer>
-<a class="ia-ab" href="https://politropo.com.br/index.html#assistente"><img src="img/engenheiro.webp" width="82" height="82" alt="">Tirar dúvidas</a>
+<a class="ia-ab" href="https://politropo.com.br/index.html#assistente"><img src="img/engenheiro.webp" width="62" height="62" alt="">Tirar dúvidas<span class="ia-b" aria-hidden="true">Olá! Posso ajudar a sua fábrica?</span></a>
+<script>(()=>{const b=document.querySelector('.ia-ab'),i=b.querySelector('img'),p=i.getAttribute('src'),m='img/engenheiro-ola.webp',a=new Image,h=new Date().getHours();
+b.querySelector('.ia-b').textContent=(h<5||h>17?'Boa noite!':h<12?'Bom dia!':'Boa tarde!')+' Posso ajudar a sua fábrica?';
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){b.addEventListener('pointerenter',async()=>{a.src=m;try{await a.decode()}catch(e){return}if(b.matches(':hover'))i.src=m});b.addEventListener('pointerleave',()=>{i.src=p})}})();</script>
 <script src="assets/conta.js?v=b3ee5564"></script>
 <script>
 {
