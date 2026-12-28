@@ -59,7 +59,12 @@ h2{font:600 24px/1.1 "Barlow Semi Condensed",Barlow,Arial,sans-serif}
 .nota{grid-column:1/-1;margin-top:6px}
 .outros{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:4px 14px 10px}
 .outros a{min-height:54px;display:inline-flex;align-items:center;justify-content:center;padding:8px 22px;border:1px solid #6B7C87;font-weight:500;font-size:16px;flex:0 1 340px}.outros a:hover{border-color:#fff}
-footer{text-align:center;color:var(--suave);font-size:14px;padding:10px 20px 32px}
+footer{text-align:center;color:var(--suave);font-size:14px;padding:10px 20px 140px}
+.ia-ab{position:fixed;right:20px;bottom:20px;z-index:45;display:inline-flex;align-items:center;min-height:60px;padding:0 24px 0 134px;background:#0E2433;color:#fff;border:1px solid #4CC3DC;font:500 17px/1 Barlow;cursor:pointer;box-shadow:0 8px 28px rgba(14,36,51,.28);transition:bottom .25s,background .2s}.ia-ab:hover{background:#1F4A6B}
+.ia-ab img{position:absolute;left:2px;bottom:0;width:124px;height:124px;pointer-events:none}
+@media (max-width:860px){.ia-ab{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));min-height:54px;padding:0 18px 0 98px;font-size:16px}.ia-ab img{left:0;width:92px;height:92px}}
+@media print{.ia-ab{display:none}}
+@media(max-width:520px){.vermais{justify-self:start;text-align:left;max-width:9.2em}}
 /* simulador de perdas */
 .rx-b{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
 .rx-b button{min-height:64px;padding:10px 12px;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.28);color:#fff;font:500 16px/1.25 Barlow;cursor:pointer;transition:background .2s,border-color .2s}.rx-b button:hover{border-color:#fff}
@@ -96,7 +101,6 @@ footer{text-align:center;color:var(--suave);font-size:14px;padding:10px 20px 32p
   <a class="pilula azul" href="https://politropo.com.br/ponto-de-eficiencia-online.html">Diagnóstico 100% online · R$ 1.990</a>
   <nav class="atalhos" aria-label="Atalhos">
     <a href="#simulador"><b>Simule as perdas da sua fábrica</b><span>Mova os controles e veja o valor em reais</span></a>
-    <a href="https://politropo.com.br/index.html#assistente"><b>Tire dúvidas com a IA</b><span>Conte o problema da sua fábrica</span></a>
     <a href="https://politropo.com.br/biblioteca.html"><b>Materiais grátis</b><span>OEE, NR-12, vazamentos e tabelas dos vídeos</span></a>
     <a href="https://politropo.com.br/raio-x-da-fabrica.html"><b>Raio-X da Fábrica</b><span>Com visita · R$ 3.800</span></a>
     <a href="https://politropo.com.br/index.html#produtos"><b>Todos os serviços</b><span>Veja qual combina com a sua fábrica</span></a>
@@ -154,6 +158,7 @@ footer{text-align:center;color:var(--suave);font-size:14px;padding:10px 20px 32p
 </main>
 <nav class="outros" aria-label="Outros links"><a href="https://politropo.com.br/">Conheça o site da Politropo</a><a href="mailto:politropoengineering@gmail.com">politropoengineering@gmail.com</a></nav>
 <footer>Engenharia para pequena e média indústria. Cenas em 3D de uma célula de exemplo.</footer>
+<a class="ia-ab" href="https://politropo.com.br/index.html#assistente"><img src="img/engenheiro.webp" width="320" height="319" alt="">Tirar dúvidas</a>
 <script src="assets/conta.js"></script>
 <script>
 {
