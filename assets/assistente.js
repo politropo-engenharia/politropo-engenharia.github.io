@@ -31,7 +31,8 @@ function sugere(){const s=el('div','ia-s');
 async function manda(t){t=t.trim();if(!t||bt.disabled)return;d.querySelector('.ia-s')?.remove();
   if(est.c.length>=30){msg('Esta conversa ficou longa. Para continuar, peça a opinião de um engenheiro: ele recebe tudo o que já falamos.');contato('Opinião de um engenheiro');return}
   q.value='';msg(t,'eu');bt.disabled=true;const esp=msg('Analisando…','esp');
-  const r=await fetch(URL_IA,{method:'POST',body:JSON.stringify({sessao:est.id,mensagens:[...est.c,t]}),signal:AbortSignal.timeout(75000)}).then(x=>x.json()).catch(()=>({ok:false}));
+  const pede=()=>fetch(URL_IA,{method:'POST',body:JSON.stringify({sessao:est.id,mensagens:[...est.c,t]}),signal:AbortSignal.timeout(75000)}).then(x=>x.json()).catch(()=>({ok:false}));
+  let r=await pede();if(!r.ok&&r.motivo==='erro')r=await pede(); // a IA gratuita às vezes recusa por excesso: tenta mais uma vez
   esp.remove();bt.disabled=false;
   if(!r.ok||!r.resposta){q.value=t;msg(r.motivo==='limite'?'O assistente atingiu o limite de uso por agora. Um engenheiro pode responder à sua pergunta.':'Não consegui responder agora. Tente enviar de novo ou peça a opinião de um engenheiro.');proposta({acao:'engenheiro'});return}
   est.c.push(t,r.resposta.slice(0,4000));est.r={servicos:r.servicos?.length?r.servicos:est.r?.servicos,resumo:r.resumo||est.r?.resumo};guarda();
