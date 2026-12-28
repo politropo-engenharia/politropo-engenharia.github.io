@@ -41,16 +41,20 @@
 
 <section id="calculadora" class="rx dk"><div class="w">
   <div class="cab rv"><div><p class="lbl">Raio-X interativo</p><h2>Quanto a sua fábrica perde por mês?</h2></div>
-    <p class="lead">Escolha uma perda na célula, informe os seus números e veja o valor em reais.</p></div>
+    <p class="lead">Escolha uma perda na célula, informe os seus números e veja a simulação em reais.</p></div>
   <div class="rx-g">
     <div><div class="rx-c" id="rx-c"><canvas width="1280" height="800" role="img" aria-label="Célula de produção em 3D com esteira, prensa e robô. Uma lente mostra os mecanismos por dentro."></canvas><p>Passe a lente sobre a célula</p></div>
       <div class="rx-b" role="group" aria-label="Escolha uma perda"></div></div>
     <div class="rx-p"><div class="rx-f"></div>
-      <div class="rx-s"><span id="rx-n">Mova os controles para começar a soma</span><b id="rx-t" aria-live="polite">R$ 0<small> por mês</small></b><i id="rx-a"></i></div>
-      <a class="btn" href="raio-x-da-fabrica.html#contratar">Solicitar o Raio-X com estes números <span aria-hidden="true">→</span></a>
-      <a class="rx-o" href="ponto-de-eficiencia-online.html#contratar">Prefiro sem visita, 100% online</a></div>
+      <details class="rx-m rx-g0"><summary>Dados da fábrica: <span class="rx-gs"></span></summary></details></div>
+    <div class="rx-q">
+      <div class="rx-s"><p class="rx-si">Simulação</p><span class="rx-n">Mova os controles para começar a soma</span><b class="rx-t" aria-live="polite">R$ 0<small> por mês</small></b><i class="rx-a"></i>
+        <ul class="rx-d" aria-label="Peso de cada perda na soma"></ul>
+        <div class="rx-e" hidden><label>E se essas perdas caíssem <output>0%</output><input type="range" min="0" max="100" step="5" value="0"></label><p></p></div></div>
+      <a class="btn" href="raio-x-da-fabrica.html#contratar">Solicitar o Raio-X com estes números <span aria-hidden="true">→</span></a><a class="rx-o" href="ponto-de-eficiencia-online.html#contratar">Prefiro sem visita, 100% online</a>
+      <p class="rx-av"><b>Isto é uma simulação.</b> O resultado depende dos números que você informa, e os valores iniciais são só exemplos. Não substitui a medição na fábrica nem é promessa de resultado.</p></div>
   </div>
-  <p class="rx-nt">Estimativa com os números que você informa e 22 dias de produção por mês. Os valores iniciais são apenas exemplos. A conta fica no seu navegador e só é enviada se você fizer um pedido.</p>
+  <p class="rx-nt">A conta fica no seu navegador e só é enviada se você fizer um pedido.</p>
 </div></section>
 
 <section id="biblioteca"><div class="w">
@@ -118,6 +122,7 @@
   <div class="leg"><span>© 2026 Politropo Engenharia</span><span><a href="privacidade.html">Política de privacidade</a> · Fotos: Wikimedia Commons e Mixkit</span></div>
 </div></footer>
 <script src="assets/site.js"></script>
+<script src="assets/conta.js"></script>
 <script src="assets/raiox.js"></script>
 </body>
 </html>

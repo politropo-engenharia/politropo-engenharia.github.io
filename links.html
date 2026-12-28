@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-yO8oTn3DiruC3rqDH4Yzl5/OQjCKRViwHTkM+qabXo0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-KCeCcEon9nQj7xXuHr7dBuNfQ8EKdDjUnik7Kxl26ys='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <title>Politropo Engenharia · Links</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Descubra onde a sua fábrica perde dinheiro. Raio-X da Fábrica, versão online e materiais grátis da Politropo Engenharia.">
@@ -44,10 +44,7 @@ main{display:grid;gap:20px;max-width:1180px;margin:auto;padding:0 14px 28px}
 .dica{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:4px 12px;border-radius:99px;background:#05080AD9;font-size:14px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
 .mexeu .dica{opacity:0}
 .perdas{padding:14px 18px 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:50px;padding:8px 16px;border:1px solid #6B7C87;background:#121B21;color:#fff;font:500 16px Barlow,Arial,sans-serif;cursor:pointer}
-.chips button[aria-pressed=true]{border-color:var(--ciano);background:var(--ciano);color:#05080A}.chips button:hover{border-color:#fff}
-#fala{min-height:3em;margin-top:12px;color:#DDE4E8}#fala b{color:var(--ciano);font-weight:600;margin-right:6px}
+#fala{margin-top:12px;color:#DDE4E8}#fala b{color:var(--ciano);font-weight:600;margin-right:6px}
 .txt{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;padding:18px;flex:1;align-content:space-between}
 .tecla{display:grid;place-items:center;width:52px;height:52px;border-radius:4px;background:linear-gradient(160deg,#36434B,#141C21 60%);border:1px solid #55646E;box-shadow:inset 0 1px 0 #FFFFFF40,inset 0 -3px 5px #00000066}
 .tecla svg{width:25px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -63,10 +60,29 @@ h2{font:600 24px/1.1 "Barlow Semi Condensed",Barlow,Arial,sans-serif}
 .outros{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:4px 14px 10px}
 .outros a{min-height:54px;display:inline-flex;align-items:center;justify-content:center;padding:8px 22px;border:1px solid #6B7C87;font-weight:500;font-size:16px;flex:0 1 340px}.outros a:hover{border-color:#fff}
 footer{text-align:center;color:var(--suave);font-size:14px;padding:10px 20px 32px}
+/* simulador de perdas */
+.rx-b{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.rx-b button{min-height:64px;padding:10px 12px;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.28);color:#fff;font:500 16px/1.25 Barlow;cursor:pointer;transition:background .2s,border-color .2s}.rx-b button:hover{border-color:#fff}
+.rx-b button[aria-pressed=true]{background:#1E5BB8;border-color:var(--ciano)}.rx-b small{display:block;font:400 14px/1.3 Barlow;color:#C9D5DD;margin-top:3px}.rx-b button[aria-pressed=true] small{color:#fff}
+.rx-p,.rx-q{background:#fff;color:var(--texto);padding:26px 24px}.rx-p h3{font-size:24px;font-weight:500;margin:0 0 6px}.rx-p h3+p{color:var(--suave);font-size:16px;margin-bottom:18px}
+.rx-l{display:grid;grid-template-columns:1fr 128px;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--linha)}.rx-l label{font-size:15.5px;line-height:1.35}
+.rx-l input[type=number]{width:100%;min-height:44px;padding:8px 10px;border:1px solid #8A959E;border-radius:0;background:transparent;font:500 17px Barlow;color:inherit;text-align:right}.rx-l input[type=range],.rx-e input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--rx-v,var(--acao));touch-action:pan-y}
+.rx-m{border-top:1px solid var(--linha)}.rx-m summary{min-height:48px;display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;padding:10px 0;cursor:pointer;font-size:16px;font-weight:500;color:var(--rx-v,var(--acao));list-style:none}.rx-m summary::-webkit-details-marker{display:none}.rx-m summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:400;line-height:1}.rx-m[open]>summary::after{content:"−"}.rx-gs{font-weight:400}
+.rx-r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-top:1px solid var(--linha);font-size:16px}.rx-r b{font:500 24px/1 Barlow;color:var(--rx-v,var(--acao));white-space:nowrap}
+.rx-s{background:var(--nevoa);padding:16px 18px;margin:0 0 16px}.rx-s>span,.rx-s i{display:block;font-size:15px;font-style:normal;color:var(--suave)}.rx-s>b{display:block;font:300 40px/1.1 "Barlow Semi Condensed",Barlow;margin:6px 0 2px}.rx-s small{font-size:18px}
+.rx-q .rx-si{display:inline-block;border:1px solid var(--rx-v,var(--acao));color:var(--rx-v,var(--acao));font:500 14px/1 Barlow;padding:6px 10px;margin:0 0 10px}
+.rx-d{list-style:none;margin:0;padding:0}.rx-d:not(:empty){margin-top:14px}.rx-d li{display:grid;grid-template-columns:64px 1fr 44px;gap:10px;align-items:center;font-size:15px;padding:4px 0}.rx-d u{display:block;height:8px;background:var(--rx-v,var(--acao));text-decoration:none}.rx-d em{font-style:normal;text-align:right}
+.rx-e{border-top:1px solid var(--linha);margin-top:14px;padding-top:12px}.rx-e[hidden]{display:none}.rx-e label{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:15.5px}.rx-e output{font-weight:500}.rx-e p{font-size:15px;margin:0;min-height:1.4em}
+.rx-q .btn,.rx-q .pilula{width:100%;justify-content:space-between;line-height:1.3;padding:16px 20px}.rx-o{display:block;text-align:center;padding:14px 0 0;color:var(--acao);text-decoration:underline;min-height:44px}
+.rx-q .rx-av{border-left:3px solid var(--rx-v,var(--acao));padding-left:12px;font-size:15px;line-height:1.45;color:var(--suave);margin:16px 0 0}.rx-av b{font-weight:500;color:var(--texto)}
+@media (max-width:600px){.rx-b{grid-template-columns:repeat(6,1fr)}.rx-b button{grid-column:span 2;min-height:58px}.rx-b button:nth-child(n+4){grid-column:span 3}.rx-b button{padding-inline:10px}.rx-p,.rx-q{padding:22px 18px}}
+/* simulador nas cores desta página */
+.largo{--texto:#fff;--nevoa:#121B21;--rx-v:#4CC3DC;scroll-margin-top:12px}.perdas .rx-p,.perdas .rx-q{background:none;padding:18px 0 0}.perdas .rx-b{margin-top:12px}.res{padding-top:0}.res .rx-q{padding:0}.rx-b button[aria-pressed=true]{background:var(--ciano);color:#05080A}.rx-b button[aria-pressed=true] small{color:#05080A}
+.rx-q .pilula{justify-content:center}
 @media(min-width:900px){
   main{grid-template-columns:repeat(3,minmax(0,1fr))}.largo{grid-column:1/-1}
-  .largo{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-rows:auto 1fr auto}
-  .largo .barra{grid-column:1/-1}.largo .cena{grid-row:2/4}.largo .perdas{padding-top:24px}.largo h2{font-size:32px}
+  .largo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;align-items:start}
+  .largo .barra,.largo>.txt{grid-column:1/-1}.largo .cena{margin:18px 0 0 18px}.largo .perdas{grid-area:2/2/4;padding-top:18px}.largo .res{grid-area:3/1;padding-right:0}.rx-b{grid-template-columns:repeat(6,1fr)}.rx-b button{grid-column:span 2}.rx-b button:nth-child(n+4){grid-column:span 3}.largo h2{font-size:32px}.largo>.txt{justify-content:start}.largo>.txt .pilula{justify-self:start;padding-inline:26px}
   #simbolo{width:200px;height:200px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -79,24 +95,34 @@ footer{text-align:center;color:var(--suave);font-size:14px;padding:10px 20px 32p
   <p class="frase">Descubra onde a sua fábrica perde dinheiro</p>
   <a class="pilula azul" href="https://politropo.com.br/ponto-de-eficiencia-online.html">Diagnóstico 100% online · R$ 1.990</a>
   <nav class="atalhos" aria-label="Atalhos">
+    <a href="#simulador"><b>Simule as perdas da sua fábrica</b><span>Mova os controles e veja o valor em reais</span></a>
     <a href="https://politropo.com.br/biblioteca.html"><b>Materiais grátis</b><span>OEE, NR-12, vazamentos e tabelas dos vídeos</span></a>
     <a href="https://politropo.com.br/raio-x-da-fabrica.html"><b>Raio-X da Fábrica</b><span>Com visita · R$ 3.800</span></a>
     <a href="https://politropo.com.br/index.html#produtos"><b>Todos os serviços</b><span>Veja qual combina com a sua fábrica</span></a>
   </nav>
-  <p class="vermais">Role para ver uma fábrica em raio-X</p>
+  <p class="vermais">Role para simular as perdas da sua fábrica</p>
 </header>
 <main>
-<article class="cartao largo">
+<article class="cartao largo" id="simulador">
   <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>raio-x-da-fabrica</span></div>
   <div class="cena celula" id="celula"><canvas id="cv" width="1280" height="800" role="img" aria-label="Célula de produção em 3D: esteira, prensa e robô trabalhando. Uma lente de raio-X mostra os mecanismos por dentro."></canvas>
     <p class="dica" id="dica">Toque ou arraste a lente e ache as 5 perdas</p></div>
-  <div class="perdas"><div class="chips" role="group" aria-label="Levar a lente até uma perda"><button data-i="0" aria-pressed="false">Espera</button><button data-i="1" aria-pressed="false">Parada</button><button data-i="2" aria-pressed="false">Refugo</button><button data-i="3" aria-pressed="false">Energia</button><button data-i="4" aria-pressed="false">Estoque</button></div>
-    <p id="fala" aria-live="polite"><b>0 de 5</b> Cada perda está escondida em um ponto da célula.</p></div>
+  <div class="perdas"><h2>Quanto a sua fábrica perde por mês?</h2>
+    <p id="fala" aria-live="polite"><b>0 de 5</b> Escolha uma perda e mova os controles.</p>
+    <div class="rx-b" role="group" aria-label="Escolha uma perda"></div>
+    <div class="rx-p"><div class="rx-f"></div>
+      <details class="rx-m rx-g0"><summary>Dados da fábrica: <span class="rx-gs"></span></summary></details></div></div>
+  <div class="perdas res"><div class="rx-q">
+      <div class="rx-s"><p class="rx-si">Simulação</p><span class="rx-n">Mova os controles para começar a soma</span><b class="rx-t" aria-live="polite">R$ 0<small> por mês</small></b><i class="rx-a"></i>
+        <ul class="rx-d" aria-label="Peso de cada perda na soma"></ul>
+        <div class="rx-e" hidden><label>E se essas perdas caíssem <output>0%</output><input type="range" min="0" max="100" step="5" value="0"></label><p></p></div></div>
+      <a class="pilula azul" href="https://politropo.com.br/raio-x-da-fabrica.html#contratar">Pedir o Raio-X com estes números</a>
+      <p class="rx-av"><b>Isto é uma simulação.</b> O resultado depende dos números que você informa, e os valores iniciais são só exemplos. Não substitui a medição na fábrica nem é promessa de resultado.</p></div></div>
   <div class="txt"><span class="tecla" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21"/></svg></span>
     <div><h2>Raio-X da Fábrica</h2><p class="tag">Visita presencial</p></div>
     <p class="desc">Medimos a produção na sua fábrica e calculamos até 5 perdas em reais.</p>
     <p class="valor"><b>R$ 3.800</b> valor fechado</p>
-    <a class="pilula azul" href="https://politropo.com.br/raio-x-da-fabrica.html">Quero o Raio-X da Fábrica</a></div>
+    <a class="pilula azul" href="https://politropo.com.br/raio-x-da-fabrica.html">Ver como funciona</a></div>
 </article>
 <article class="cartao ">
   <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>ponto-de-eficiencia-online</span></div>
@@ -127,6 +153,7 @@ footer{text-align:center;color:var(--suave);font-size:14px;padding:10px 20px 32p
 </main>
 <nav class="outros" aria-label="Outros links"><a href="https://politropo.com.br/">Conheça o site da Politropo</a><a href="mailto:politropoengineering@gmail.com">politropoengineering@gmail.com</a></nav>
 <footer>Engenharia para pequena e média indústria. Cenas em 3D de uma célula de exemplo.</footer>
+<script src="assets/conta.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),parado=matchMedia('(prefers-reduced-motion:reduce)').matches,lim=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -159,8 +186,7 @@ document.querySelectorAll('.cartao').forEach(c=>io.observe(c));
 
 // --- célula: um vídeo com duas metades (em cima por fora, embaixo por dentro); a lente mostra a de baixo no mesmo quadro ---
 {const el=$('celula'),c=$('cv'),x=c.getContext('2d'),W=c.width,H=c.height,foto=new Image,v=document.createElement('video');
- const PT=[[0.078, 0.61], [0.5, 0.715], [0.29, 0.612], [0.2875, 0.26], [0.54, 0.46]],FR=['Espera: peça parada na esteira é tempo já pago.','Parada: motor sem manutenção para a linha na pior hora.','Refugo: peça refeita gasta material e tempo duas vezes.','Energia: vedação gasta deixa o ar comprimido escapar.','Estoque: caixa cheia no canto é dinheiro parado.'];
- const bt=[...document.querySelectorAll('.chips button')],R=()=>W*(el.clientWidth<600?.19:.15);let alvo=[.42,.45],l=[...alvo],mexeu=false,achou=new Set;
+ const {P,abre}=Conta($('simulador'),i=>{ult=-1;vai(PT[i],i)}),PT=P.map(p=>p.pt),R=()=>W*(el.clientWidth<600?.19:.15);let alvo=[.42,.45],l=[...alvo],mexeu=false,achou=new Set;
  foto.src='img/links/celula.webp';Object.assign(v,{muted:true,loop:true,playsInline:true,preload:'none'});v.setAttribute('playsinline','');v.src='img/links/celula.mp4';
  const des=t=>{if(!mexeu&&!parado)alvo=[.45+.30*Math.sin(t/2600),.48+.13*Math.sin(t/1700)];
    l[0]+=(alvo[0]-l[0])*(parado?1:.16);l[1]+=(alvo[1]-l[1])*(parado?1:.16);
@@ -168,11 +194,10 @@ document.querySelectorAll('.cartao').forEach(c=>io.observe(c));
    const X=l[0]*W,Y=l[1]*H,r=R();x.drawImage(f,0,0,w,h,0,0,W,H);x.save();x.beginPath();x.arc(X,Y,r,0,7);x.clip();x.drawImage(f,0,h,w,h,0,0,W,H);x.restore();
    x.lineWidth=5;x.strokeStyle='#fff';x.beginPath();x.arc(X,Y,r,0,7);x.stroke();x.lineWidth=3;x.strokeStyle='#4CC3DC';x.beginPath();for(let k=0;k<4;k++){const a=k*Math.PI/2,s=Math.sin(a),o=Math.cos(a);x.moveTo(X+o*(r-22),Y+s*(r-22));x.lineTo(X+o*(r+14),Y+s*(r+14))}x.stroke();
    PT.forEach((p,i)=>{if(!achou.has(i))return;x.fillStyle='#4CC3DC';x.beginPath();x.arc(p[0]*W,p[1]*H,11,0,7);x.fill();x.lineWidth=3;x.strokeStyle='#05080A';x.stroke()})};
- const marca=i=>{achou.add(i);bt[i].setAttribute('aria-pressed',true);$('fala').innerHTML=`<b>${achou.size} de 5</b> ${FR[i]}${achou.size===5?' Na sua fábrica, o Raio-X coloca cada uma em reais.':''}`};
+ const marca=i=>{achou.add(i);$('fala').innerHTML=`<b>${achou.size} de 5</b> ${achou.size===5?'Você viu todas as perdas.':'Escolha outra perda para completar a conta.'}`};
  let ult=-1;const vai=(p,i)=>{mexeu=true;el.classList.add('mexeu');alvo=[lim(p[0],0,1),lim(p[1],0,1)];
-   i??=PT.findIndex(q=>Math.hypot(q[0]-alvo[0],(q[1]-alvo[1])*H/W)<.07);if(i>=0&&i!==ult)marca(i);ult=i;if(parado)des(0)};
+   i??=PT.findIndex(q=>Math.hypot(q[0]-alvo[0],(q[1]-alvo[1])*H/W)<.07);if(i>=0&&i!==ult){marca(i);abre(i)}ult=i;if(parado)des(0)};
  el.onpointerdown=e=>vai(pos(el,e));el.onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons)vai(pos(el,e))};
- bt.forEach((b,i)=>b.onclick=()=>{ult=-1;vai(PT[i],i)});
  foto.onload=()=>des(0);
  if(!parado){anima(el,des);new IntersectionObserver(e=>e[0].isIntersecting?v.play().catch(()=>{}):v.pause(),{rootMargin:'150px'}).observe(el)}}
 
