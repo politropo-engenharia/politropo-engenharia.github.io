@@ -26,7 +26,10 @@ async function enviar(assunto,texto,email,btn,diz){
 const fv=document.getElementById('fv');if(fv)fv.onsubmit=async e=>{e.preventDefault();
   const ped=window.pedidoMontado?window.pedidoMontado():'';if(ped===null){document.getElementById('av').textContent='Escolha ao menos um item antes de enviar.';return}
   const d=new FormData(fv),t=(ped?ped+'\n\nDados da fábrica:\n':'')+[...d].filter(([,v])=>v).map(([k,v])=>k+': '+v).join('\n');
-  if(await enviar('Proposta: '+d.get('produto')+' - '+d.get('empresa'),t,d.get('email'),fv.querySelector('[type=submit]'),x=>{document.getElementById('av').textContent=x}))fv.reset()};
+  if(await enviar('Proposta: '+d.get('produto')+' - '+d.get('empresa'),t,d.get('email'),fv.querySelector('[type=submit]'),x=>{document.getElementById('av').textContent=x})){try{sessionStorage.removeItem('pt-conta')}catch(e){}
+    const o=document.createElement('div');o.className='vis feito';o.tabIndex=-1;o.innerHTML='<h3>Pedido enviado</h3><p>A Politropo recebeu os seus dados.</p><ol><li>Analisamos o seu pedido.</li><li>Respondemos no e-mail <b></b> com a confirmação do serviço, do valor e da data.</li><li>O trabalho só começa depois que você aceitar.</li></ol>';o.querySelector('b').textContent=d.get('email');const ps=fv.closest('.psc');if(ps){ps.replaceChildren(o);document.querySelector('.pas').hidden=true}else fv.replaceWith(o);o.focus();o.scrollIntoView({block:'center'})}};
+// leva para a mensagem a conta de perdas feita na página inicial
+if(fv){let k='';try{k=sessionStorage.getItem('pt-conta')||''}catch(e){}if(k&&!fv.elements.msg.value){fv.elements.msg.value=k;fv.elements.msg.rows=8}}
 // módulo já escolhido no formulário e barra de pedido no celular: aparece depois do topo e some no formulário
 document.querySelectorAll('a[data-mod]').forEach(a=>a.addEventListener('click',()=>{fv.elements.produto.value=a.dataset.mod}));
 const bm=document.querySelector('.bar-m');if(bm){let topo=true,fim=false;const at=()=>bm.classList.toggle('v',!topo&&!fim);
