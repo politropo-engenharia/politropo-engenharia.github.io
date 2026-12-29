@@ -1,17 +1,21 @@
 // Politropo · comportamento comum a todas as páginas
-// materiais grátis: o 1º download pede e-mail e telefone, envia ao e-mail da Politropo e libera todos neste navegador
+// materiais grátis: o 1º download pede e-mail, telefone e Instagram (opcional), envia ao e-mail da Politropo e libera todos neste navegador
 const gd=document.getElementById('gate');if(gd){let alvo=null,liberado=false;try{liberado=!!localStorage.getItem('pt-lead')}catch(e){}
   document.addEventListener('click',e=>{const a=e.target.closest('a[data-mat]');if(!a||liberado)return;e.preventDefault();alvo=a;gd.showModal()});
   gd.querySelector('.g-x').onclick=()=>gd.close();
+  const ig=document.getElementById('g-ig');ig.oninput=()=>ig.setCustomValidity('');
   document.getElementById('fg').onsubmit=e=>{e.preventDefault();const f=e.target;
-    fetch('https://script.google.com/macros/s/AKfycbzhw7DmI8kHhMn4cve4cWHjmVIGqsJhQ3tH0J5HZYGEyQZoZ99OP0sGGVrNi-Rb6MEDDw/exec',{method:'POST',keepalive:true,body:JSON.stringify({assunto:'Download de material: '+alvo.dataset.mat,email:f.email.value,mensagem:'telefone: '+f.telefone.value+'\nmaterial: '+alvo.dataset.mat+'\npagina: '+location.pathname})}).catch(()=>{});
+    // aceita @usuario, usuario ou o link do perfil
+    const u=ig.value.trim().replace(/^(https?:[/][/])?(www[.])?instagram[.]com[/]/i,'').replace(/^@/,'').replace(/[/?#].*$/,'');
+    if(u&&!/^[a-z0-9._]{1,30}$/i.test(u)){ig.setCustomValidity('Confira o usuário: só letras, números, ponto e sublinhado, sem espaço.');ig.reportValidity();return}
+    fetch('https://script.google.com/macros/s/AKfycbzhw7DmI8kHhMn4cve4cWHjmVIGqsJhQ3tH0J5HZYGEyQZoZ99OP0sGGVrNi-Rb6MEDDw/exec',{method:'POST',keepalive:true,body:JSON.stringify({assunto:'Download de material: '+alvo.dataset.mat,email:f.email.value,mensagem:'telefone: '+f.telefone.value+(u?'\ninstagram: @'+u:'')+'\nmaterial: '+alvo.dataset.mat+'\npagina: '+location.pathname})}).catch(()=>{});
     liberado=true;window.medida?.('Liberou os materiais');try{localStorage.setItem('pt-lead','1')}catch(e){}gd.close();alvo.click()};
   addEventListener('click',e=>{const a=e.target.closest('a[data-mat]');if(!a||e.defaultPrevented||document.querySelector('.bx'))return;const t=document.createElement('div');t.className='bx';t.setAttribute('role','status');
     t.innerHTML='<p><b>Download iniciado.</b> Quer ajuda para aplicar na sua fábrica?</p><button type="button" class="bx-s">Falar com o engenheiro</button><button type="button" class="bx-n" aria-label="Fechar aviso">×</button>';
     document.body.append(t);const ab=document.querySelector('.ia-ab'),fim=()=>t.remove();if(!ab)t.querySelector('.bx-s').remove();else t.querySelector('.bx-s').onclick=()=>{fim();ab.click()};t.querySelector('.bx-n').onclick=fim})}
 // biblioteca: filtro por assunto e busca, sem diferenciar acento
 const fb=document.getElementById('fb');if(fb){const nz=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),its=[...document.querySelectorAll('.mat,.tdl')],q=fb.querySelector('input'),bs=[...fb.querySelectorAll('button')];let g='';
-  const f=()=>{const p=nz(q.value).split(/s+/).filter(Boolean);let n=0;its.forEach(e=>{const t=nz(e.textContent+' '+e.dataset.g),v=(!g||e.dataset.g===g)&&p.every(k=>t.includes(k));e.hidden=!v;e.classList.add('on');n+=v});
+  const f=()=>{const p=nz(q.value).split(' ').filter(Boolean);let n=0;its.forEach(e=>{const t=nz(e.textContent+' '+e.dataset.g),v=(!g||e.dataset.g===g)&&p.every(k=>t.includes(k));e.hidden=!v;e.classList.add('on');n+=v});
     bs.forEach(b=>b.setAttribute('aria-pressed',b.value===g));document.querySelectorAll('[data-sec]').forEach(s=>s.hidden=![...s.querySelectorAll('.mat,.tdl')].some(e=>!e.hidden));
     document.getElementById('fb-n').textContent=n?n+(n===1?' material':' materiais'):'Nenhum material com esses termos. Tente outra palavra ou pergunte ao engenheiro.'};
   bs.forEach(b=>b.onclick=()=>{g=b.value;f();window.medida?.('Filtrou materiais: '+b.textContent)});q.oninput=()=>{f();window.medida?.('Buscou material',1)};fb.onsubmit=e=>e.preventDefault()}
