@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IA9vVcA6nwews0+kHunWUZy4E1O7C8LOZfbBMn+d7FI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-m6S9pbWwAXjAmRefgW6ap4inlAbTrEV/3z2/ASi4Tjw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solicite um orçamento · Politropo Engenharia</title>
 <meta name="description" content="Peça um orçamento para a sua fábrica em 3 passos: diga o que precisa, confira o que está incluído e envie os seus dados.">
@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0E2433">
 <link rel="icon" href="img/simbolo.svg">
 <link rel="stylesheet" href="assets/fontes.css?v=913356f5">
-<link rel="stylesheet" href="assets/site.css?v=0525c461">
+<link rel="stylesheet" href="assets/site.css?v=245ff5a1">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -60,7 +60,7 @@
       <h4>Adequação mecânica</h4><label><input type="checkbox" value="Avaliação de até 3 máquinas críticas (triagem, sem laudo)" data-p="m2 pc" data-v><span>Avaliação de até 3 máquinas críticas (triagem, sem laudo)</span></label><label><input type="checkbox" value="Lista de adequações por prioridade" data-p="m2 pc"><span>Lista de adequações por prioridade</span></label><label><input type="checkbox" value="Especificação da adequação principal, pronta para orçar" data-p="m2 pc"><span>Especificação da adequação principal, pronta para orçar</span></label>
       <h4>Automação, IA e digitalização</h4><label><input type="checkbox" value="3 oportunidades de automação com retorno calculado" data-p="m3 pc"><span>3 oportunidades de automação com retorno calculado</span></label><label><input type="checkbox" value="1 protótipo simples funcionando" data-p="m3 pc"><span>1 protótipo simples funcionando</span></label><label><input type="checkbox" value="Especificação da primeira etapa de automação" data-p="m3"><span>Especificação da primeira etapa de automação</span></label><label><input type="checkbox" value="Ferramenta de IA definitiva (sob cotação)" data-p=""><span>Ferramenta de IA definitiva (sob cotação)</span></label>
       <h4>Gestão e estratégia</h4><label><input type="checkbox" value="Relatório em PDF" data-p="on rx m1 m2 m3 pc"><span>Relatório em PDF</span></label><label><input type="checkbox" value="Plano de ação com responsáveis e prazos" data-p="m1 m2 m3 pc"><span>Plano de ação com responsáveis e prazos</span></label><label><input type="checkbox" value="Planejamento estratégico com diretrizes e metas" data-p="m1 m2 m3 pc"><span>Planejamento estratégico com diretrizes e metas</span></label><label><input type="checkbox" value="OKRs (objetivos e resultados-chave) com indicadores" data-p="m1 m2 m3 pc"><span>OKRs (objetivos e resultados-chave) com indicadores</span></label>
-      <h4>Atendimento</h4><div class="qt"><span>Videochamadas<small>Em horas</small></span><button type="button" data-q="h" data-d="-1" aria-label="Diminuir: Videochamadas">−</button><output id="q-h" aria-live="polite">0</output><button type="button" data-q="h" data-d="1" aria-label="Aumentar: Videochamadas">+</button></div><div class="qt"><span>Visita à fábrica<small>Em dias, até 100 km</small></span><button type="button" data-q="v" data-d="-1" aria-label="Diminuir: Visita à fábrica">−</button><output id="q-v" aria-live="polite">0</output><button type="button" data-q="v" data-d="1" aria-label="Aumentar: Visita à fábrica">+</button></div>
+      <h4>Atendimento</h4><div class="qt"><span>Videochamadas<small>Em horas</small></span><button type="button" data-q="h" data-d="-1" aria-label="Diminuir: Videochamadas">−</button><output id="q-h" aria-live="polite">0</output><button type="button" data-q="h" data-d="1" aria-label="Aumentar: Videochamadas">+</button></div><div class="qt"><span>Visita à fábrica<small>Em dias, até 100 km de Chapecó</small></span><button type="button" data-q="v" data-d="-1" aria-label="Diminuir: Visita à fábrica">−</button><output id="q-v" aria-live="polite">0</output><button type="button" data-q="v" data-d="1" aria-label="Aumentar: Visita à fábrica">+</button></div>
       <button type="button" class="volta" id="r-v" hidden>Voltar ao serviço padrão</button></div></details>
     <div class="nav3"><button type="button" class="btn" id="r-ok">Continuar <span aria-hidden="true">→</span></button><button type="button" class="volta" data-ir="1">Escolher outro serviço</button></div></div>
   <div class="psc" data-p="3" id="contratar" hidden><h2 tabindex="-1">Para onde enviamos a resposta?</h2><p class="dica">O pedido não gera cobrança. A Politropo analisa e responde por e-mail.</p>
@@ -105,14 +105,14 @@ $('r-ok').onclick=()=>{if(vazio()){$('r-al').scrollIntoView({block:'center'});do
 its.forEach(c=>c.onchange=mostrar);$('r-v').onclick=aplicar;
 todos('[data-q]').forEach(b=>b.onclick=()=>{const k=b.dataset.q;q[k]=Math.min(max[k],Math.max(0,q[k]+ +b.dataset.d));mostrar()});
 window.pedidoMontado=()=>{if(!pac)return null;if(pac==='aj')return 'Quer a orientação de um engenheiro para escolher o serviço.';if(vazio())return null;const d=dif(),li=l=>l.length?l.map(c=>'- '+c.value).join('\n'):'- nenhum';
-  return $('r-t').textContent+'\nValor: '+$('r-p').textContent+'\n\nAtendimento online: '+un.h(q.h)+'\nVisita até 100 km: '+un.v(q.v)+'\n\nItens:\n'+li(its.filter(c=>c.checked))+(pac==='zero'?'':'\n\nIncluídos além do padrão:\n'+li(d.mais)+'\n\nRetirados do padrão:\n'+li(d.menos))};
+  return $('r-t').textContent+'\nValor: '+$('r-p').textContent+'\n\nAtendimento online: '+un.h(q.h)+'\nVisita até 100 km de Chapecó: '+un.v(q.v)+'\n\nItens:\n'+li(its.filter(c=>c.checked))+(pac==='zero'?'':'\n\nIncluídos além do padrão:\n'+li(d.mais)+'\n\nRetirados do padrão:\n'+li(d.menos))};
 const ini=new URLSearchParams(location.search).get('s');if(PAC[ini]){pac=ini;aplicar();if(!/^#passo/.test(location.hash))history.replaceState(null,'','#passo-2')}ver()})();
 </script>
 </main>
 
 <footer><div class="w">
   <div class="rod">
-    <div><a class="marca" href="index.html" aria-label="Politropo Engenharia, início"><img src="img/simbolo-branco.svg" alt=""><span><b>POLITROPO</b><small>ENGENHARIA DE EFICIÊNCIA</small></span></a><p style="margin-top:24px;max-width:34ch">Engenharia para a pequena e média indústria descobrir onde perde dinheiro e corrigir a causa.</p></div>
+    <div><a class="marca" href="index.html" aria-label="Politropo Engenharia, início"><img src="img/simbolo-branco.svg" alt=""><span><b>POLITROPO</b><small>ENGENHARIA DE EFICIÊNCIA</small></span></a><p style="margin-top:24px;max-width:34ch">Engenharia para a pequena e média indústria descobrir onde perde dinheiro e corrigir a causa.</p><p style="margin-top:14px;max-width:34ch"><a href="engenharia-chapeco.html" style="text-decoration:underline">Chapecó, SC</a>. Atendemos todo o Brasil, com visita ou online.</p></div>
     <div><h2 class="fh">Produtos</h2><ul><li><a href="ponto-de-eficiencia-online.html">Ponto de Eficiência Online</a></li><li><a href="raio-x-da-fabrica.html">Raio-X da Fábrica</a></li><li><a href="modulos.html">Módulos</a></li><li><a href="pacote-completo.html">Pacote Completo</a></li><li><a href="monte-seu-servico.html">Solicitar orçamento</a></li></ul></div>
     <div><h2 class="fh">Empresa</h2><ul><li><a href="biblioteca.html">Materiais grátis</a></li><li><a href="quem-somos.html">Quem somos</a></li></ul></div>
     <div><h2 class="fh">Contato</h2><ul><li><a href="mailto:politropoengineering@gmail.com">politropoengineering@gmail.com</a></li><li><a href="https://www.instagram.com/politropo.engenharia/" target="_blank" rel="noopener">@politropo.engenharia</a></li></ul></div>
