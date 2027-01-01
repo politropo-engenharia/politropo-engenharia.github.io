@@ -376,6 +376,10 @@ form.vis .ok input{width:22px;height:22px;flex:none}
 .tres small{display:block;font-size:14px;color:var(--suave);margin-top:14px}
 .tres strong{font-weight:500;color:var(--acao);margin-top:24px;padding-top:18px;border-top:1px solid var(--linha)}
 @media(max-width:860px){.regiao,.tres{grid-template-columns:1fr}.kms li{grid-template-columns:8.2em 1fr 3.6em;gap:12px}}
+/* páginas de resposta */
+.resp{padding-block:clamp(56px,6vw,80px)}.rolar{overflow-x:auto}.resp .btn{margin-top:28px}
+.num{table-layout:fixed}.num thead th{width:auto;vertical-align:bottom}.num tbody th{font-size:15.5px;letter-spacing:0;text-transform:none;color:inherit;width:auto}.num td{white-space:nowrap}
+@media(max-width:600px){.num th,.num td{padding-right:10px;font-size:14px}.num thead th{font-size:11px;letter-spacing:.06em}}
 /* simulador de perdas */
 .rx-sh{width:100%;min-height:48px;margin-top:10px;background:none;border:1px solid currentColor;color:inherit;font:500 15px/1.2 Barlow;cursor:pointer}.rx-sh[hidden]{display:none}
 .rx-b{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
