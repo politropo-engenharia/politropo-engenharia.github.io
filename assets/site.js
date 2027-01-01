@@ -15,7 +15,7 @@ const gd=document.getElementById('gate');if(gd){let alvo=null,liberado=false;try
     document.body.append(t);const ab=document.querySelector('.ia-ab'),fim=()=>t.remove();if(!ab)t.querySelector('.bx-s').remove();else t.querySelector('.bx-s').onclick=()=>{fim();ab.click()};t.querySelector('.bx-n').onclick=fim})}
 // biblioteca: filtro por assunto e busca, sem diferenciar acento
 const fb=document.getElementById('fb');if(fb){const nz=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),its=[...document.querySelectorAll('.mat,.tdl')],q=fb.querySelector('input'),bs=[...fb.querySelectorAll('button')];let g='';
-  const f=()=>{const p=nz(q.value).split(' ').filter(Boolean);let n=0;its.forEach(e=>{const t=nz(e.textContent+' '+e.dataset.g),v=(!g||e.dataset.g===g)&&p.every(k=>t.includes(k));e.hidden=!v;e.classList.add('on');n+=v});
+  const f=()=>{const p=nz(q.value).split(' ').filter(Boolean);let n=0;its.forEach(e=>{const t=nz(e.textContent+' '+(e.dataset.k||'')),v=(!g||e.dataset.g===g)&&p.every(k=>t.includes(k));e.hidden=!v;e.classList.add('on');n+=v});
     bs.forEach(b=>b.setAttribute('aria-pressed',b.value===g));document.querySelectorAll('[data-sec]').forEach(s=>s.hidden=![...s.querySelectorAll('.mat,.tdl')].some(e=>!e.hidden));
     document.getElementById('fb-n').textContent=n?n+(n===1?' material':' materiais'):'Nenhum material com esses termos. Tente outra palavra ou pergunte ao engenheiro.'};
   bs.forEach(b=>b.onclick=()=>{g=b.value;f();window.medida?.('Filtrou materiais: '+b.textContent)});q.oninput=()=>{f();window.medida?.('Buscou material',1)};fb.onsubmit=e=>e.preventDefault()}
